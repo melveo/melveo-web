@@ -69,7 +69,7 @@ měsíčně. Přidělování programů hráčům je bez limitu
 | Výkonnostní profil: radar 0 až 100 ze 7 oblastí testů, referenční rozsahy (ne percentil), poslední výsledek a rekord | Zdarma | `PlayerTestingProfileSections.swift:5-7`, `PlayerTestingAreaRadar.swift:3,16,66-76`, `project.yml:196` |
 | Profil: graf vývoje, srovnání s loňskem, verdikt proti typické chybě testu | Momentum | `personal.trends.advanced`, `PlayerTestingResultsSurface.swift:80-91`, `PlayerTestingTrendViews.swift:4-23,303-337` |
 | Normy pro věk (24 norem, 4 testy) | MVP (hráč), Playbook (trenér) | `personal.testing.norms`, `team.testing.norms`, `20261104_018_testing_norms_mvp.sql:139-163` |
-| Rozvojové cíle: až 3 aktivní, test + cíl + termín, odhad data, soukromé | MVP | `personal.goals`, `20261104_020_personal_testing_goals.sql:20-156`, `PlayerTestingGoals.swift:54-80` |
+| Cíle rozvojové i výkonnostní (číselný cíl testu do termínu), společný limit: 1 aktivní v základu, 3 s Momentum, 5 s MVP (stav 30. 11.) | Zdarma s limitem, víc s Momentum a MVP | `personal.goals`, `package_benefits.md:7-9,14` (melveo-app 465fc5b9f) |
 | Ranní HRV: Polar H10/H9 nebo standardní BLE pás (0x180D), asi 2 minuty, RMSSD; Apple Watch SDNN; normál po 7 měřeních | Zdarma | `PolarHRVMeasurementSheet.swift:5-119`, `StandardHeartRateBleService.swift:5-7`, `MorningHRVBaselineProgress.swift:5-30` |
 | Sedmičky (minihra) | Zdarma | `SevenMeters/SevenMeterModels.swift:21-82` |
 | Apple Watch: vlastní trénink s tepem | Zdarma | `MelveoWatch/WatchWorkout.swift:7-71` |
