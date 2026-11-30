@@ -52,6 +52,8 @@ const coach: Chapter[] = [
         shots: [{ file: 'team-invite', w: 1158, h: 1144 }, { file: 'team-qr', w: 1158, h: 1062 }] },
       { key: 'roster', anchor: { cs: 'soupiska', en: 'roster' }, tier: 'free', help: 'coach', points: 3,
         shots: [{ file: 'roster-readiness', w: 1128, h: 1245 }, { file: 'team-overview', w: 1234, h: 1178 }] },
+      { key: 'attendance', anchor: { cs: 'dochazka', en: 'attendance' }, tier: 'free', points: 3,
+        shots: [{ file: 'attendance', w: 1062, h: 1592 }] },
     ],
   },
   {
@@ -72,30 +74,32 @@ const coach: Chapter[] = [
         shots: [{ file: 'season-weeks', w: 1170, h: 621 }, { file: 'season-phases', w: 1170, h: 870 }] },
       { key: 'library', anchor: { cs: 'knihovna', en: 'library' }, tier: 'freePlaybook', points: 3,
         shots: [{ file: 'library-grid', w: 1170, h: 1614 }, { file: 'library-assign', w: 1170, h: 1278 }] },
-      { key: 'trainingEditor', anchor: { cs: 'editor-treninku', en: 'training-editor' }, tier: 'free', points: 3, only: 'cs',
+      { key: 'trainingEditor', anchor: { cs: 'editor-treninku', en: 'training-editor' }, tier: 'free', points: 3,
         shots: [{ file: 'editor-cards', w: 1824, h: 2476 }] },
+      { key: 'board', anchor: { cs: 'takticka-tabule', en: 'tactics-board' }, tier: 'freePlaybook', points: 3, only: 'cs',
+        shots: [{ file: 'tactic-board', w: 1170, h: 1215 }] },
     ],
   },
   {
     key: 'match',
     features: [
       { key: 'liveMatch', anchor: { cs: 'zivy-zapas', en: 'live-match' }, tier: 'free', help: 'match', points: 3,
-        shots: [{ file: 'match-court', w: 1320, h: 820 }, { file: 'match-recent', w: 590, h: 530 }] },
+        shots: [{ file: 'match-court', w: 1318, h: 950 }, { file: 'match-recent', w: 590, h: 530 }] },
       { key: 'report', anchor: { cs: 'report-zapasu', en: 'match-report' }, tier: 'freePlaybook', help: 'match', points: 3,
-        shots: [{ file: 'report-court', w: 1318, h: 958 }, { file: 'report-goal', w: 1318, h: 528 }] },
+        shots: [{ file: 'report-court', w: 1423, h: 1080 }, { file: 'report-goal', w: 1440, h: 548 }] },
       { key: 'opponent', anchor: { cs: 'priprava-na-soupere', en: 'opponent-prep' }, tier: 'playbook', points: 3,
-        shots: [{ file: 'opponent-prep', w: 1600, h: 785, wide: true }] },
+        shots: [{ file: 'opponent-prep', w: 1600, h: 915, wide: true }] },
       { key: 'liveHr', anchor: { cs: 'zive-tepy', en: 'live-heart-rate' }, tier: 'gameplan', points: 3,
         shots: [{ file: 'live-hr', w: 1109, h: 1856 }] },
       { key: 'testing', anchor: { cs: 'testovani', en: 'testing' }, tier: 'playbook', points: 3,
-        shots: [{ file: 'coach-tests', w: 1158, h: 1326 }] },
+        shots: [{ file: 'coach-tests', w: 1110, h: 1278 }] },
     ],
   },
   {
     key: 'health',
     features: [
       { key: 'injuries', anchor: { cs: 'zraneni', en: 'injuries' }, tier: 'free', points: 3,
-        shots: [{ file: 'injury-card', w: 1206, h: 1690 }, { file: 'injury-ostrc', w: 1206, h: 930 }] },
+        shots: [{ file: 'injury-card', w: 1126, h: 1623 }, { file: 'injury-ostrc', w: 1122, h: 835 }] },
     ],
   },
 ];
@@ -105,7 +109,7 @@ const player: Chapter[] = [
     key: 'morning',
     features: [
       { key: 'checkin', anchor: { cs: 'check-in', en: 'check-in' }, tier: 'free', help: 'player', points: 3,
-        shots: [{ file: 'checkin-mood', w: 1170, h: 468 }, { file: 'checkin-bodymap', w: 1158, h: 1542 }] },
+        shots: [{ file: 'checkin-mood', w: 1170, h: 468 }, { file: 'checkin-bodymap', w: 1110, h: 1419 }] },
       { key: 'home', anchor: { cs: 'muj-den', en: 'my-day' }, tier: 'free', points: 3,
         shots: [{ file: 'player-home', w: 1170, h: 327 }, { file: 'my-development', w: 1170, h: 1485 }] },
     ],
@@ -118,41 +122,46 @@ const player: Chapter[] = [
     ],
   },
   {
+    key: 'match',
+    features: [
+      { key: 'matchReport', anchor: { cs: 'muj-report-ze-zapasu', en: 'my-match-report' }, tier: 'free', points: 3,
+        shots: [{ file: 'player-match-report', w: 1110, h: 828 }] },
+      { key: 'minigames', anchor: { cs: 'minihry', en: 'minigames' }, tier: 'free', points: 3,
+        shots: [{ file: 'minigames', w: 1112, h: 407 }] },
+    ],
+  },
+  {
     key: 'health',
     features: [
       { key: 'comeback', anchor: { cs: 'navrat-po-zraneni', en: 'return-to-play' }, tier: 'free', points: 3,
-        shots: [{ file: 'player-rtp', w: 1158, h: 1564 }] },
+        shots: [{ file: 'player-rtp', w: 1110, h: 1874 }] },
     ],
   },
   {
     key: 'team',
     features: [
       { key: 'climate', anchor: { cs: 'klima-tymu', en: 'team-climate' }, tier: 'free', points: 3,
-        shots: [{ file: 'climate-pulse', w: 1158, h: 1777 }] },
+        shots: [{ file: 'climate-pulse', w: 1110, h: 1323 }] },
       { key: 'profile', anchor: { cs: 'jak-se-mnou-mluvit', en: 'how-to-coach-me' }, tier: 'free', points: 3,
-        shots: [{ file: 'player-comms', w: 1158, h: 1520 }] },
+        shots: [{ file: 'player-comms', w: 1110, h: 1285 }] },
     ],
   },
 ];
 
 // Verified features without a clean screen yet: compact cards, no image.
 const coachExtras: Extra[] = [
-  { key: 'board', tier: 'freePlaybook' },
+  { key: 'board', tier: 'freePlaybook', only: 'en' },
   { key: 'liveTraining', tier: 'free' },
-  { key: 'trainingEditor', tier: 'free', only: 'en' },
   { key: 'messages', tier: 'free' },
-  { key: 'attendance', tier: 'free' },
   { key: 'climate', tier: 'free' },
   { key: 'sharing', tier: 'free' },
   { key: 'communication', tier: 'free' },
 ];
 
 const playerExtras: Extra[] = [
-  { key: 'matchReport', tier: 'free' },
   { key: 'zones', tier: 'freeMomentum' },
   { key: 'tests', tier: 'freeMomentum' },
   { key: 'programs', tier: 'free' },
-  { key: 'sevens', tier: 'free' },
   { key: 'messages', tier: 'free' },
 ];
 
@@ -195,7 +204,7 @@ const src = (shot: Shot) => (shot.wide ? `${dir}/${shot.file}-1600.webp` : `${di
 <BaseLayout
   title={t('features.metaTitle')}
   description={t('features.metaDescription')}
-  ogImage={`/og-features-2026-11-17-${lang}.jpg`}
+  ogImage={`/og-features-2026-11-30-${lang}.jpg`}
   lang={lang}
   canonical={canonical}
   alternatePath={alternatePath}
