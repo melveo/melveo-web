@@ -29,11 +29,12 @@ const isCs = lang === 'cs';
 // 'free' shows no tier chip (owner 2026-11-17: no "free" wording on the page).
 // freePlaybook / freeMomentum: usable on the base plan with a limit, unlimited on the paid tier.
 type Tier = 'free' | 'freePlaybook' | 'playbook' | 'gameplan' | 'freeMomentum' | 'momentum' | 'mvp';
-type Extra = { key: string; tier: Tier };
+type Extra = { key: string; tier: Tier; only?: Lang };
 type HelpTopic = 'coach' | 'player' | 'match' | 'install';
 /** w/h are the source pixel size; `wide` screens are iPad cut-outs. */
 type Shot = { file: string; w: number; h: number; wide?: boolean };
-type Feature = { key: string; anchor: { cs: string; en: string }; tier: Tier; shots: Shot[]; help?: HelpTopic; points: number };
+/** `only`: shown in one language, e.g. when the other has no clean screen yet. */
+type Feature = { key: string; anchor: { cs: string; en: string }; tier: Tier; shots: Shot[]; help?: HelpTopic; points: number; only?: Lang };
 type Chapter = { key: string; features: Feature[] };
 
 const helpRoutes: Record<HelpTopic, string> = {
@@ -50,27 +51,29 @@ const coach: Chapter[] = [
       { key: 'createTeam', anchor: { cs: 'zalozeni-tymu', en: 'create-team' }, tier: 'free', help: 'coach', points: 3,
         shots: [{ file: 'team-invite', w: 1158, h: 1144 }, { file: 'team-qr', w: 1158, h: 1062 }] },
       { key: 'roster', anchor: { cs: 'soupiska', en: 'roster' }, tier: 'free', help: 'coach', points: 3,
-        shots: [{ file: 'roster-readiness', w: 1012, h: 1456 }] },
+        shots: [{ file: 'roster-readiness', w: 1128, h: 1245 }, { file: 'team-overview', w: 1234, h: 1178 }] },
     ],
   },
   {
     key: 'morning',
     features: [
       { key: 'today', anchor: { cs: 'prehled-dne', en: 'today' }, tier: 'free', points: 3,
-        shots: [{ file: 'coach-today', w: 1114, h: 645 }] },
+        shots: [{ file: 'coach-today', w: 1170, h: 1176 }] },
       { key: 'painList', anchor: { cs: 'seznam-bolesti', en: 'pain-list' }, tier: 'free', points: 3,
-        shots: [{ file: 'needs-attention', w: 1110, h: 771 }] },
+        shots: [{ file: 'needs-attention', w: 1170, h: 435 }] },
       { key: 'teamLoad', anchor: { cs: 'zatez-tymu', en: 'team-load' }, tier: 'free', points: 3,
-        shots: [{ file: 'player-wellness', w: 1110, h: 866 }] },
+        shots: [{ file: 'player-wellness', w: 1170, h: 444 }] },
     ],
   },
   {
     key: 'planning',
     features: [
       { key: 'season', anchor: { cs: 'plan-sezony', en: 'season-plan' }, tier: 'freePlaybook', points: 3,
-        shots: [{ file: 'season-weeks', w: 1158, h: 688 }, { file: 'season-phases', w: 1158, h: 422 }] },
+        shots: [{ file: 'season-weeks', w: 1170, h: 621 }, { file: 'season-phases', w: 1170, h: 870 }] },
       { key: 'library', anchor: { cs: 'knihovna', en: 'library' }, tier: 'freePlaybook', points: 3,
-        shots: [{ file: 'library-grid', w: 1110, h: 1174 }, { file: 'library-assign', w: 1110, h: 1542 }] },
+        shots: [{ file: 'library-grid', w: 1170, h: 1614 }, { file: 'library-assign', w: 1170, h: 1278 }] },
+      { key: 'trainingEditor', anchor: { cs: 'editor-treninku', en: 'training-editor' }, tier: 'free', points: 3, only: 'cs',
+        shots: [{ file: 'editor-cards', w: 1824, h: 2476 }] },
     ],
   },
   {
@@ -102,16 +105,16 @@ const player: Chapter[] = [
     key: 'morning',
     features: [
       { key: 'checkin', anchor: { cs: 'check-in', en: 'check-in' }, tier: 'free', help: 'player', points: 3,
-        shots: [{ file: 'checkin-mood', w: 1206, h: 1970 }, { file: 'checkin-bodymap', w: 1158, h: 1542 }] },
+        shots: [{ file: 'checkin-mood', w: 1170, h: 468 }, { file: 'checkin-bodymap', w: 1158, h: 1542 }] },
       { key: 'home', anchor: { cs: 'muj-den', en: 'my-day' }, tier: 'free', points: 3,
-        shots: [{ file: 'player-home', w: 1158, h: 1126 }, { file: 'player-tempo', w: 1158, h: 630 }] },
+        shots: [{ file: 'player-home', w: 1170, h: 327 }, { file: 'my-development', w: 1170, h: 1485 }] },
     ],
   },
   {
     key: 'load',
     features: [
       { key: 'weeklyLoad', anchor: { cs: 'tydenni-zatez', en: 'weekly-load' }, tier: 'freeMomentum', points: 3,
-        shots: [{ file: 'load-top', w: 1158, h: 851 }, { file: 'load-activity', w: 579, h: 522 }] },
+        shots: [{ file: 'load-top', w: 1170, h: 354 }, { file: 'load-activity', w: 570, h: 570 }] },
     ],
   },
   {
@@ -135,10 +138,12 @@ const player: Chapter[] = [
 // Verified features without a clean screen yet: compact cards, no image.
 const coachExtras: Extra[] = [
   { key: 'board', tier: 'freePlaybook' },
+  { key: 'liveTraining', tier: 'free' },
+  { key: 'trainingEditor', tier: 'free', only: 'en' },
   { key: 'messages', tier: 'free' },
   { key: 'attendance', tier: 'free' },
   { key: 'climate', tier: 'free' },
-  { key: 'sharing', tier: 'playbook' },
+  { key: 'sharing', tier: 'free' },
   { key: 'communication', tier: 'free' },
 ];
 
@@ -151,9 +156,10 @@ const playerExtras: Extra[] = [
   { key: 'messages', tier: 'free' },
 ];
 
+const inLang = <T extends { only?: Lang }>(items: T[]) => items.filter((item) => !item.only || item.only === lang);
 const perspectives = [
-  { key: 'coach', id: isCs ? 'trener' : 'coach', chapters: coach, extras: coachExtras },
-  { key: 'player', id: isCs ? 'hrac' : 'player', chapters: player, extras: playerExtras },
+  { key: 'coach', id: isCs ? 'trener' : 'coach', chapters: coach.map((c) => ({ ...c, features: inLang(c.features) })), extras: inLang(coachExtras) },
+  { key: 'player', id: isCs ? 'hrac' : 'player', chapters: player.map((c) => ({ ...c, features: inLang(c.features) })), extras: inLang(playerExtras) },
 ] as const;
 
 const count = (chapters: Chapter[], extras: Extra[]) =>
@@ -172,9 +178,9 @@ const featureList = perspectives.flatMap((perspective) => [
 
 // Hero collage: three screens that read as "the whole app" at a glance.
 const heroShots = [
-  { file: 'checkin-mood', w: 1206, h: 1970 },
-  { file: 'coach-today', w: 1114, h: 645 },
-  { file: 'season-weeks', w: 1158, h: 688 },
+  { file: 'my-development', w: 1170, h: 1485 },
+  { file: 'coach-today', w: 1170, h: 1176 },
+  { file: 'season-weeks', w: 1170, h: 621 },
 ];
 
 const srcset = (shot: Shot) =>
