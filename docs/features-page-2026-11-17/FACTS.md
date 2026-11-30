@@ -4,6 +4,21 @@ Zdroj: `melveo-app` `origin/main` c8598f31a, `docs/product/package_benefits.md`,
 `personal_free_limits`. Cesty jsou pod `Melveo/Melveo/`. Při změně funkce nebo
 tarifu v aplikaci projít tenhle seznam a texty `features.*` v `src/i18n/ui.ts`.
 
+
+## Aktualizace 30. 11. 2026 (build 345)
+
+Ověřeno proti `melveo-app` `origin/main` 89cb05881. Změny proti 17. 11.:
+
+- Ranní check-in se v aplikaci jmenuje Tempo (`MorningCheckInFlow5Axis.swift:261`). Hráč: energie, spánek, bolest s mapou těla, nálada, motivace, poznámka (193-233). Sdílení s týmem je přepínač v účtu (`AccountPermissionsView.swift:205`) a v detailu Tempa (`TempoDetailView.swift:89-111`).
+- Přehled trenéra: Moje ráno, Tým dnes, K řešení po hráčích, Aktivita týmu s přidělenými tréninky (`CoachBoardToday/CoachBoardTodayView.swift:211-254`, `StaffAttentionListView.swift:17`, akce přejetím 430-514).
+- Záložka Tým začíná přehledem týmu: Tempo, docházka 30 dní, dostupnost, přidělené tréninky tento týden (`Roster/TeamOverviewView.swift:75-265`); soupiska s pruhem připravenosti po dnech, čipem dostupnosti a postem (`RosterView.swift:897-995`).
+- Knihovna: 10 štítků, nejvýš 3 na položku, barva i tvar (`CoachLibraryLabelService.swift:5-9,47-50`, init 770); filtr Štítky a Délka (`CoachLibraryBrowseModel.swift:174`).
+- Editor tréninku: délka je součet cvičení (`SessionPlanReuse.swift:141`), karty s duplikací a vrácením (`SessionPlanEditorView.swift:361,543`), na iPadu knihovna vedle tréninku (`SessionPlanLibraryPanel.swift:5-7`); Přidělit chce jen datum Od (`CoachAssignFlowView.swift:280`). Funkce je v `training.basic` (bez tarifu).
+- Živý trénink: Kreslit přes otevře nákres aktuálního cvičení na živé tabuli, knihovna se nemění (`LiveTraining/LiveTrainingPlanView.swift:13`, `LiveTrainingBoardView.swift:681`).
+- Přehled hráče: Můj vývoj (zátěž, aktivity, výkonnostní profil, zápasy, cíle; `MyDevelopmentEntry.swift:5-6`), Jak začít, Minihry.
+- Osobní plán sezóny zrušený (init 773), týmový plán ve fázích zůstává. Limity základu beze změny (init 590:10-11, 665:8-9).
+- Přidělené tréninky jde spustit i na Apple Watch (`AssignedWatchStart.swift:5-8`).
+
 ## Na webu záměrně není
 
 - video zápasu a klipy v App Store buildu jsou (vlastník 17. 11.,
@@ -49,9 +64,10 @@ měsíčně. Přidělování programů hráčům je bez limitu
 | Zprávy, šifrování MLS | Zdarma | `Messages/MessagesModel.swift:197-334` |
 | Klima týmu, trenér vidí anonymní průměr | Zdarma | `CoachTeamFit/TeamClimatePresentation.swift:3-20`, `TeamPulseView.swift:5-7` |
 | Preference komunikace, dlaždice u trenéra | Zdarma | `CommunicationPreferencesView.swift`, `CoachTeamMapComponents.swift:105` |
-| Sdílení knihovny (kolekce e-mailem, čtení/úpravy) | Playbook | `library.share`, `LibraryContentSharedViews.swift:262-292` |
+| Kopie do knihovny kolegy (jen trenér ze společného týmu, Pro tebe, přijmout nebo odmítnout); staré sdílení kolekcí e-mailem zrušené | Bez tarifu | init 771:1-26, `Services/CoachLibrary/CoachLibraryShareService.swift:102-125` |
 | Ranní check-in, mapa těla, přepínač sdílení | Zdarma | `MorningCheckInFlow5Axis.swift:40-46,254-324`, `AccountPermissionsView.swift:187-196` |
-| Ranní HRV (Polar 60 s, Apple Watch), Focus Check | Zdarma | `PolarHRVMeasurementSheet.swift:5-27`, `FocusCheckSheet.swift:5-29` |
+| Ranní HRV jen automaticky: noc z Apple Zdraví nebo ranní záznam z libovolného hrudního pásu (Polar i standardní BLE), proti vlastní normě; ruční měření zrušené | Zdarma | init 772:3-14, `MorningHRVRow.swift:3-83`, `CompositeHeartRateBleService.swift:5-7` |
+| Focus Check a Sedmičky v dlaždici Minihry | Zdarma | `PersonalHome/PersonalHomeView.swift:927-941` |
 | Grafy hráče nad 30 dní | Momentum | `personal.trends.advanced` |
 | Report hráče ze zápasu (bez dat spoluhráčů) | Zdarma | `PlayerMatchReport/PlayerMatchReportView.swift:5-8` |
 | Tepové zóny Easy / Pro | Zdarma / Momentum | `zones.pro.edit` |
