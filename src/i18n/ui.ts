@@ -36,7 +36,7 @@ export const ui = {
     'handball.f2Title': 'Mapa střel po každém zápase',
     'handball.f2Text': 'Odkud padají vaše góly, zóna po zóně, a kde gólmanku překonávají, roh po rohu.',
     'handball.f3Title': 'Zátěž a připravenost',
-    'handball.f3Text': 'Hráčky hodnotí každý trénink a ráno vyplní check-in. Trenér vidí týden i ráno na jedné obrazovce.',
+    'handball.f3Text': 'Hráčky hodnotí každý trénink a ráno vyplní Tempo. Trenér vidí týden i ráno na jedné obrazovce.',
     'handball.closing': 'Začít můžete zdarma. Gameplan pro trenéry, kteří chtějí víc.',
     'handball.pricingLink': 'Ceník',
     'handball.instagramLink': 'Ligu sledujte na Instagramu @melveo.app',
@@ -124,8 +124,8 @@ export const ui = {
     // Alt texty fotek v image gridu (a11y + image SEO). Věcné popisy
     // scény — žádný marketing, čte je screen reader.
     'gridAlt.coach-player-wide-crop': 'Trenér v hale probírá data s hráčem nad tabletem',
-    'gridAlt.player-checkin': 'Hráč v šatně vyplňuje ranní check-in v aplikaci Melveo',
-    'gridAlt.player-mobile': 'Hráč v šatně vyplňuje ranní wellness check-in na mobilu',
+    'gridAlt.player-checkin': 'Hráč v šatně vyplňuje ranní Tempo v aplikaci Melveo',
+    'gridAlt.player-mobile': 'Hráč v šatně vyplňuje ranní Tempo na mobilu',
     'gridAlt.coach-player-review': 'Trenér s hráčem prochází zpětnou vazbu na tabletu',
     'gridAlt.coach-field-tablet': 'Trenér na hřišti sleduje tréninková data na tabletu',
     'gridAlt.team-sideline-wide': 'Hráčka v dresu Melveo běží při tréninku v dešti',
@@ -141,7 +141,7 @@ export const ui = {
     'gridAlt.gym-deadlift': 'Hráčka při mrtvém tahu v posilovně, trenér jí měří čas',
     'gridAlt.youth-coach-hall': 'Trenérka vysvětluje mladým házenkářům v hale',
     'gridAlt.team-celebration': 'Házenkářky slaví výhru v hale',
-    'gridAlt.morning-checkin': 'Hráčka ráno vyplňuje check-in na telefonu',
+    'gridAlt.morning-checkin': 'Hráčka ráno vyplňuje Tempo na telefonu',
     'gridAlt.coach-portrait-rain': 'Trenér s tabletem u hřiště v dešti',
     'gridAlt.physio-recovery': 'Fyzioterapeutka ošetřuje hráče na lehátku',
 
@@ -224,7 +224,7 @@ export const ui = {
     'pricing.notifySubject': 'Zájem o {plan}',
     'pricing.soon': 'Brzy',
     'pricing.warmup.tagline': 'Start pro každého hráče.',
-    'pricing.warmup.f1': 'Ranní check-in za 30 sekund',
+    'pricing.warmup.f1': 'Ranní Tempo za 30 sekund',
     'pricing.warmup.f2': 'Aktivity, měření a ranní HRV',
     'pricing.warmup.f3': 'Výsledky testů a celá historie',
     'pricing.warmup.f4': 'Grafy za posledních 30 dní',
@@ -284,17 +284,17 @@ export const ui = {
     'screens.headline': 'Takhle to trenér vidí.',
     'screens.body': 'Skutečné obrazovky z aplikace Melveo. Ráno přehled týmu na telefonu, při zápase a po něm tepy, report, video a příprava na soupeře na iPadu.',
     'screens.home.title': 'Ranní přehled',
-    'screens.home.body': 'Kolik hráčů vyplnilo check-in a jak je tým dnes připravený.',
-    'screens.home.alt': 'Trenérský přehled dne: 7 z 8 check-inů a průměrná připravenost týmu 4,1 z 5',
+    'screens.home.body': 'Kolik hráčů vyplnilo Tempo a jak je tým dnes připravený.',
+    'screens.home.alt': 'Trenérský přehled dne: Tempo od 7 z 8 hráčů a průměrná připravenost týmu 4,1 z 5',
     'screens.team.title': 'Celý tým',
     'screens.team.body': 'Připravenost každého hráče na jeden pohled.',
     'screens.team.alt': 'Soupiska týmu s barevným ukazatelem připravenosti u každého hráče',
     'screens.player.title': 'Detail hráče',
     'screens.player.body': 'Připravenost za poslední týden, docházka a tepové zóny jednoho hráče.',
     'screens.player.alt': 'Detail hráče se sníženou připraveností za posledních sedm dní a docházkou 86 %',
-    'screens.checkin.title': 'Ranní check-in',
+    'screens.checkin.title': 'Ranní Tempo',
     'screens.checkin.body': 'Hráč za pár vteřin zadá energii, spánek, náladu a případnou bolest.',
-    'screens.checkin.alt': 'Formulář ranního check-inu s energií, spánkem a mapou svalové bolesti',
+    'screens.checkin.alt': 'Ranní Tempo s energií, spánkem a mapou svalové bolesti',
     'screens.heartRate.title': 'Tepy živě',
     'screens.heartRate.body': 'Tepová zóna každého hráče během zápasu v reálném čase.',
     'screens.heartRate.alt': 'Živý zápas na iPadu: tepové zóny osmi hráčů v čase',
@@ -440,7 +440,7 @@ export const ui = {
       'Ne. Tým založíš zdarma a za počet hráčů se neplatí. Placené jsou jen osobní tarify: Momentum a MVP pro hráče, Playbook a Gameplan pro trenéra.',
     'faq.q6': 'Dostanou hráči placený tarif, když trenér platí Playbook nebo Gameplan?',
     'faq.a6':
-      'Ne. Hráčské a trenérské tarify jsou samostatné a jeden nezahrnuje druhý. Hráči s tarifem Warm-up dál posílají check-iny a trenér s nimi pracuje jako dřív.',
+      'Ne. Hráčské a trenérské tarify jsou samostatné a jeden nezahrnuje druhý. Hráči s tarifem Warm-up dál posílají Tempo a trenér s nimi pracuje jako dřív.',
 
     // Stage 9 — pilot CTA
     'pilot.headline': 'Pojďme to spustit.',
@@ -464,7 +464,7 @@ export const ui = {
     'help.contact': 'Potřebuješ další pomoc? Napiš na hello@melveo.app.',
 
     'help.hub.metaTitle': 'Nápověda',
-    'help.hub.metaDescription': 'Návody k instalaci Melveo, založení týmu, připojení hráče, vedení zápasu, rannímu check-inu a platbám.',
+    'help.hub.metaDescription': 'Návody k instalaci Melveo, založení týmu, připojení hráče, vedení zápasu, rannímu Tempu a platbám.',
     'help.hub.eyebrow': 'Melveo nápověda',
     'help.hub.title': 'S čím potřebuješ pomoct?',
     'help.hub.lead': 'Vyber téma. Každý návod tě provede jen tím, co potřebuješ udělat.',
@@ -475,8 +475,8 @@ export const ui = {
     'help.hub.coach.body': 'Založ tým, pozvi hráče a najdi nástroje pro práci s týmem.',
     'help.hub.coach.meta': 'Tým a sessions',
     'help.hub.player.title': 'Pro hráče',
-    'help.hub.player.body': 'Připoj se pomocí kódu a vyplň ranní wellness check-in.',
-    'help.hub.player.meta': 'Kód a check-in',
+    'help.hub.player.body': 'Připoj se pomocí kódu a vyplň ranní Tempo.',
+    'help.hub.player.meta': 'Kód a Tempo',
     'help.hub.match.title': 'Vedení zápasu',
     'help.hub.match.body': 'Spusť zápas v Aktivitách, zapisuj dění živě a po konci otevři reporty hráčů.',
     'help.hub.match.meta': 'Živý zápas a reporty',
@@ -514,7 +514,7 @@ export const ui = {
     'help.install.email.caption':
       'Když zvolíš e-mail, přijde ti jednorázový kód. Žádné heslo se nevytváří.',
     'help.install.notifications.alt':
-      'Onboardingová obrazovka notifikací: ranní check-in, upozornění na zápas a zprávy od trenéra',
+      'Onboardingová obrazovka notifikací: ranní Tempo, upozornění na zápas a zprávy od trenéra',
     'help.install.notifications.caption':
       'Notifikace jsou volitelné — tlačítkem „Teď ne“ je přeskočíš.',
     'help.install.healthkit.alt':
@@ -552,11 +552,11 @@ export const ui = {
       'V soupisce vidíš u každého hráče post a jeho dnešní připravenost.',
     'help.coach.todayTitle': 'Co trenér vidí ráno',
     'help.coach.today.alt':
-      'Trenérský přehled dne: 7 z 8 vyplněných check-inů, průměrná připravenost 4,0 z 5 a upozornění na jedno hlášení ke kontrole',
+      'Trenérský přehled dne: Tempo vyplnilo 7 z 8 hráčů, průměrná připravenost 4,0 z 5 a upozornění na jedno hlášení ke kontrole',
     'help.coach.today.caption':
       'Kolik lidí dnes odpovědělo, jaká je průměrná připravenost a koho si projít.',
     'help.coach.detail.alt':
-      'Detail check-inu hráče očima trenéra: pět hodnocených os a mapa těla s vyznačeným bolavým ramenem',
+      'Detail Tempa hráče očima trenéra: pět hodnocených os a mapa těla s vyznačeným bolavým ramenem',
     'help.coach.detail.caption':
       'U hráče, který hlásí bolest, vidíš jeho odpovědi i místo, které ho bolí — pokud sdílení povolil.',
     'help.coach.session.alt':
@@ -592,9 +592,9 @@ export const ui = {
     'help.coach.sessions.caption': 'Session může být trénink nebo zápas.',
 
     'help.player.metaTitle': 'Melveo pro hráče',
-    'help.player.metaDescription': 'Jak se připojit k týmu pomocí pozvánkového kódu a vyplnit ranní wellness check-in.',
+    'help.player.metaDescription': 'Jak se připojit k týmu pomocí pozvánkového kódu a vyplnit ranní Tempo.',
     'help.player.eyebrow': 'Pro hráče',
-    'help.player.title': 'Připoj se k týmu a odešli ranní check-in',
+    'help.player.title': 'Připoj se k týmu a odešli ranní Tempo',
     'help.player.lead': 'Od trenéra potřebuješ pozvánkový kód nebo odkaz. Než vstoupíš, Melveo ti ukáže název týmu a sport.',
     'help.player.joinTitle': 'Připojení k týmu',
     'help.player.step1.title': 'Přihlas se a doplň jméno',
@@ -615,17 +615,17 @@ export const ui = {
     'help.player.confirm.caption': 'Před přijetím vždy zkontroluj tým a sport.',
     'help.player.expiredTitle': 'Kód vypršel?',
     'help.player.expiredBody': 'Když aplikace ukáže „Pozvánka vypršela“, požádej trenéra o nový kód.',
-    'help.player.checkinTitle': 'Ranní wellness check-in',
-    'help.player.checkinBody': 'Check-in zabere přibližně minutu. Ohodnotíš energii, spánek, svalovou bolestivost, náladu a motivaci. Volitelně můžeš v mapě těla označit místo, které bolí.',
+    'help.player.checkinTitle': 'Ranní Tempo',
+    'help.player.checkinBody': 'Tempo zabere přibližně minutu. Ohodnotíš energii, spánek, náladu a motivaci a odpovíš, jestli tě něco bolí. Místo bolesti označíš v mapě těla. Osobní poznámka je volitelná a trenér ji nevidí.',
     'help.player.checkin.alt':
-      'Obrazovka ranního check-inu: energie a spánek na stupnici 1 až 5 a mapa těla pro označení bolestivosti svalů',
+      'Obrazovka ranního Tempa: energie a spánek na stupnici 1 až 5 a mapa těla pro označení bolestivosti svalů',
     'help.player.checkin.caption':
       'Každou osu klepneš na stupnici 1–5. Bolavé místo označíš v mapě těla. Pak „Odeslat“.',
     'help.player.trendTitle': 'Jak se to sčítá v čase',
     'help.player.trend.alt':
       'Wellness trend hráče za posledních sedm dní s křivkou bolestivosti a denním deníkem',
     'help.player.trend.caption':
-      'Z denních check-inů vzniká trend. Přepneš si 7, 30 nebo 90 dní.',
+      'Z denního Tempa vzniká trend. Přepneš si 7, 30 nebo 90 dní.',
     'help.player.overview.alt':
       'Osobní přehled hráče: 1 345 AU za týden, 3 tréninky, kardio zátěž TRIMP 496 a klidový tep',
     'help.player.overview.caption':
@@ -763,10 +763,10 @@ export const ui = {
     'press.logos.onDark': 'Pro tmavé pozadí',
     'press.shots.title': 'Screenshoty aplikace',
     'press.shots.lead': 'Aktuální aplikace, ukázkový tým se simulovanými daty. Žádná data skutečných hráčů. Kliknutím stáhnete PNG v plném rozlišení.',
-    'press.shots.home': 'iPhone — přehled trenéra: check-iny a připravenost týmu',
+    'press.shots.home': 'iPhone — přehled trenéra: Tempo a připravenost týmu',
     'press.shots.team': 'iPhone — soupiska s připraveností každého hráče',
     'press.shots.player': 'iPhone — detail hráče: připravenost, docházka, tepové zóny',
-    'press.shots.checkin': 'iPhone — ranní check-in hráče',
+    'press.shots.checkin': 'iPhone — ranní Tempo hráče',
     'press.shots.heartRate': 'iPad — tepové zóny hráčů živě během zápasu',
     'press.shots.report': 'iPad — report zápasu s mapou střel',
     'press.shots.video': 'iPad — video zápasu se srovnáním času',
@@ -804,7 +804,7 @@ export const ui = {
     'screens.featuresLink': 'Všechny funkce aplikace',
     'features.navLabel': 'Funkce',
     'features.metaTitle': 'Funkce aplikace pro trenéry a hráče',
-    'features.metaDescription': 'Co Melveo umí: ranní check-in hráčů, zátěž z RPE, plán sezóny, knihovna cvičení, živý zápas s reportem, zranění a návrat do hry.',
+    'features.metaDescription': 'Co Melveo umí: ranní Tempo hráčů, zátěž z RPE, plán sezóny, knihovna cvičení, živý zápas s reportem, zranění a návrat do hry.',
     'features.eyebrow': 'Funkce aplikace',
     'features.title': 'Všechno, co Melveo umí.',
     'features.lead': 'Pro trenéra i pro hráče, na skutečných obrazovkách z aplikace. Vyber si, z které strany se díváš.',
@@ -973,7 +973,7 @@ export const ui = {
     'features.player.comeback.lead': 'Vidíš, ve které fázi návratu jsi a co tě čeká dál.',
     'features.player.comeback.p1': 'Od tréninkového volna přes omezený trénink až po návrat do zápasů.',
     'features.player.comeback.p2': 'Posun na další krok potvrzuje trenér.',
-    'features.player.comeback.p3': 'Bolest dál hlásíš v ranním check-inu.',
+    'features.player.comeback.p3': 'Bolest dál hlásíš v ranním Tempu.',
     'features.player.comeback.alt1': 'Kroky návratu po zranění, aktuálně omezený trénink',
     'features.player.climate.title': 'Jak se ti v týmu daří',
     'features.player.climate.lead': 'Krátké otázky na klima v týmu, na škále od 1 do 5.',
@@ -1018,7 +1018,7 @@ export const ui = {
     'handball.f2Title': 'A shot map after every match',
     'handball.f2Text': 'Where your goals come from, zone by zone, and where the keeper gets beaten, corner by corner.',
     'handball.f3Title': 'Load and readiness',
-    'handball.f3Text': 'Players rate every session and check in each morning. The coach sees the week and the morning on one screen.',
+    'handball.f3Text': 'Players rate every session and fill in Tempo each morning. The coach sees the week and the morning on one screen.',
     'handball.closing': 'Free to start. Gameplan for coaches who want more.',
     'handball.pricingLink': 'Pricing',
     'handball.instagramLink': 'Follow the league on Instagram @melveo.app',
@@ -1092,8 +1092,8 @@ export const ui = {
     // Image-grid photo alt texts (a11y + image SEO). Factual scene
     // descriptions — no marketing copy, screen readers consume these.
     'gridAlt.coach-player-wide-crop': 'Coach reviewing data with a player over a tablet in the hall',
-    'gridAlt.player-checkin': 'Player filling in the morning check-in in the Melveo app in the locker room',
-    'gridAlt.player-mobile': 'Player filling in the morning wellness check-in on a phone in the locker room',
+    'gridAlt.player-checkin': 'Player filling in the morning Tempo in the Melveo app in the locker room',
+    'gridAlt.player-mobile': 'Player filling in the morning Tempo on a phone in the locker room',
     'gridAlt.coach-player-review': 'Coach and player going through feedback on a tablet',
     'gridAlt.coach-field-tablet': 'Coach on the pitch checking training data on a tablet',
     'gridAlt.team-sideline-wide': 'Player in a Melveo jersey running during a rainy training session',
@@ -1109,7 +1109,7 @@ export const ui = {
     'gridAlt.gym-deadlift': 'Athlete doing a trap-bar deadlift in the gym while the coach times the set',
     'gridAlt.youth-coach-hall': 'Coach talking to a youth handball team in the sports hall',
     'gridAlt.team-celebration': 'Handball players celebrating a win in the sports hall',
-    'gridAlt.morning-checkin': 'Player filling in her morning check-in on a phone',
+    'gridAlt.morning-checkin': 'Player filling in her morning Tempo on a phone',
     'gridAlt.coach-portrait-rain': 'Coach holding a tablet at the edge of the pitch in the rain',
     'gridAlt.physio-recovery': 'Physiotherapist treating a player on the table',
 
@@ -1173,7 +1173,7 @@ export const ui = {
     'pricing.notifySubject': '{plan} enquiry',
     'pricing.soon': 'Soon',
     'pricing.warmup.tagline': 'Where every player starts.',
-    'pricing.warmup.f1': 'Morning check-in in 30 seconds',
+    'pricing.warmup.f1': 'Morning Tempo in 30 seconds',
     'pricing.warmup.f2': 'Activities, measurements and morning HRV',
     'pricing.warmup.f3': 'Test results and full history',
     'pricing.warmup.f4': 'Charts for the last 30 days',
@@ -1234,16 +1234,16 @@ export const ui = {
     'screens.body': 'Real screens from the Melveo app. The team overview on the phone in the morning, heart rates, the match report, video and opponent preparation on the iPad during and after the match.',
     'screens.home.title': 'Morning overview',
     'screens.home.body': 'How many players checked in and how ready the team is today.',
-    'screens.home.alt': 'Coach daily overview: 7 of 8 check-ins and average team readiness of 4.1 out of 5',
+    'screens.home.alt': 'Coach daily overview: Tempo from 7 of 8 players and average team readiness of 4.1 out of 5',
     'screens.team.title': 'The whole team',
     'screens.team.body': 'Every player’s readiness at a glance.',
     'screens.team.alt': 'Team roster with a colour readiness indicator for each player',
     'screens.player.title': 'Player detail',
     'screens.player.body': 'One player’s readiness over the last week, attendance and heart-rate zones.',
     'screens.player.alt': 'Player detail with lowered readiness over the last seven days and 88% attendance',
-    'screens.checkin.title': 'Morning check-in',
+    'screens.checkin.title': 'Morning Tempo',
     'screens.checkin.body': 'Players enter energy, sleep, mood and any soreness in seconds.',
-    'screens.checkin.alt': 'Morning check-in form with energy, sleep and a muscle soreness body map',
+    'screens.checkin.alt': 'Morning Tempo with energy, sleep and a muscle soreness body map',
     'screens.heartRate.title': 'Live heart rate',
     'screens.heartRate.body': 'Every player’s heart-rate zone during the match, in real time.',
     'screens.heartRate.alt': 'Live match on iPad: heart-rate zones of eight players over time',
@@ -1367,7 +1367,7 @@ export const ui = {
       'No. Creating a team is free and the number of players is never charged. Only the personal plans are paid: Momentum and MVP for players, Playbook and Gameplan for coaches.',
     'faq.q6': 'Do players get a paid plan when the coach pays for Playbook or Gameplan?',
     'faq.a6':
-      'No. Player and coach plans are separate and neither includes the other. Players on Warm-up keep sending check-ins and the coach works with them as before.',
+      'No. Player and coach plans are separate and neither includes the other. Players on Warm-up keep sending Tempo and the coach works with them as before.',
 
     'pilot.headline': 'Let’s start it.',
     'pilot.body': 'A short email is enough.',
@@ -1389,7 +1389,7 @@ export const ui = {
     'help.contact': 'Need more help? Email hello@melveo.app.',
 
     'help.hub.metaTitle': 'Help',
-    'help.hub.metaDescription': 'Guides to installing Melveo, creating a team, joining as a player, running a match, morning check-ins, and billing.',
+    'help.hub.metaDescription': 'Guides to installing Melveo, creating a team, joining as a player, running a match, morning Tempo, and billing.',
     'help.hub.eyebrow': 'Melveo help',
     'help.hub.title': 'What do you need help with?',
     'help.hub.lead': 'Choose a topic. Each guide focuses on the steps you need to complete.',
@@ -1400,8 +1400,8 @@ export const ui = {
     'help.hub.coach.body': 'Create a team, invite players, and find the tools used to run the team.',
     'help.hub.coach.meta': 'Team and sessions',
     'help.hub.player.title': 'For players',
-    'help.hub.player.body': 'Join with an invite code and complete the morning wellness check-in.',
-    'help.hub.player.meta': 'Code and check-in',
+    'help.hub.player.body': 'Join with an invite code and complete the morning Tempo.',
+    'help.hub.player.meta': 'Code and Tempo',
     'help.hub.match.title': 'Running a match',
     'help.hub.match.body': 'Start a match from Activities, log it live, then open each player’s report after the final whistle.',
     'help.hub.match.meta': 'Live match and reports',
@@ -1439,7 +1439,7 @@ export const ui = {
     'help.install.email.caption':
       'Pick e-mail and a one-time code arrives. No password is ever created.',
     'help.install.notifications.alt':
-      'The onboarding notifications screen: morning check-in, match day alert, and messages from the coach',
+      'The onboarding notifications screen: morning Tempo, match day alert, and messages from the coach',
     'help.install.notifications.caption':
       'Notifications are optional — “Not now” skips them.',
     'help.install.healthkit.alt':
@@ -1477,11 +1477,11 @@ export const ui = {
       'The roster shows each player’s position and how ready they are today.',
     'help.coach.todayTitle': 'What the coach sees in the morning',
     'help.coach.today.alt':
-      'The coach day view: 7 of 8 check-ins submitted, average readiness 4.0 out of 5, and one report flagged for review',
+      'The coach day view: Tempo from 7 of 8 players, average readiness 4.0 out of 5, and one report flagged for review',
     'help.coach.today.caption':
       'How many answered today, the team average, and who to look at.',
     'help.coach.detail.alt':
-      'A player’s check-in as the coach sees it: five rated axes and a body map with a sore shoulder marked',
+      'A player’s Tempo as the coach sees it: five rated axes and a body map with a sore shoulder marked',
     'help.coach.detail.caption':
       'For a player reporting pain you see their answers and where it hurts — if they shared it.',
     'help.coach.session.alt':
@@ -1517,9 +1517,9 @@ export const ui = {
     'help.coach.sessions.caption': 'A session can be a training session or a match.',
 
     'help.player.metaTitle': 'Melveo for players',
-    'help.player.metaDescription': 'How to join a team with an invite code and complete the morning wellness check-in.',
+    'help.player.metaDescription': 'How to join a team with an invite code and complete the morning Tempo.',
     'help.player.eyebrow': 'For players',
-    'help.player.title': 'Join your team and send the morning check-in',
+    'help.player.title': 'Join your team and send your morning Tempo',
     'help.player.lead': 'You need an invite code or link from your coach. Before you join, Melveo shows the team name and sport for confirmation.',
     'help.player.joinTitle': 'Join a team',
     'help.player.step1.title': 'Sign in and add your name',
@@ -1540,17 +1540,17 @@ export const ui = {
     'help.player.confirm.caption': 'Always check the team and sport before joining.',
     'help.player.expiredTitle': 'Has the code expired?',
     'help.player.expiredBody': 'If the app says the invitation has expired, ask your coach for a fresh code.',
-    'help.player.checkinTitle': 'Morning wellness check-in',
-    'help.player.checkinBody': 'The check-in takes about a minute. You rate energy, sleep, muscle soreness, mood, and motivation. An optional body map lets you mark where something hurts.',
+    'help.player.checkinTitle': 'Morning Tempo',
+    'help.player.checkinBody': 'Tempo takes about a minute. You rate energy, sleep, mood and motivation and answer whether anything hurts. You mark where on the body map. A personal note is optional and your coach does not see it.',
     'help.player.checkin.alt':
-      'The morning check-in screen: energy and sleep rated one to five, plus a body map for marking muscle soreness',
+      'The morning Tempo screen: energy and sleep rated one to five, plus a body map for marking muscle soreness',
     'help.player.checkin.caption':
       'Tap each scale from 1 to 5, mark any sore spot on the body map, then send it.',
     'help.player.trendTitle': 'How it adds up over time',
     'help.player.trend.alt':
       'A player’s wellness trend over the last seven days, with a soreness curve and a daily log',
     'help.player.trend.caption':
-      'Daily check-ins build a trend. Switch between 7, 30, and 90 days.',
+      'Your daily Tempo builds a trend. Switch between 7, 30, and 90 days.',
     'help.player.overview.alt':
       'A player’s overview: 1,345 AU for the week, 3 sessions, cardio load TRIMP 496, and resting heart rate',
     'help.player.overview.caption':
@@ -1689,10 +1689,10 @@ export const ui = {
     'press.logos.onDark': 'For dark backgrounds',
     'press.shots.title': 'App screenshots',
     'press.shots.lead': 'The current app with a demo team and simulated data. No real player data. Click to download the full-resolution PNG.',
-    'press.shots.home': 'iPhone — coach overview: check-ins and team readiness',
+    'press.shots.home': 'iPhone — coach overview: Tempo and team readiness',
     'press.shots.team': 'iPhone — the roster with each player’s readiness',
     'press.shots.player': 'iPhone — player detail: readiness, attendance, heart-rate zones',
-    'press.shots.checkin': 'iPhone — a player’s morning check-in',
+    'press.shots.checkin': 'iPhone — a player’s morning Tempo',
     'press.shots.heartRate': 'iPad — live player heart-rate zones during a match',
     'press.shots.report': 'iPad — match report with a shot map',
     'press.shots.video': 'iPad — match video aligned with the match clock',
@@ -1729,7 +1729,7 @@ export const ui = {
     'screens.featuresLink': 'See every feature',
     'features.navLabel': 'Features',
     'features.metaTitle': 'Features for coaches and players',
-    'features.metaDescription': 'What Melveo does: morning player check-in, RPE load, season planning, drill library, live match with report, injuries and return to play.',
+    'features.metaDescription': 'What Melveo does: morning player Tempo, RPE load, season planning, drill library, live match with report, injuries and return to play.',
     'features.eyebrow': 'App features',
     'features.title': 'Everything Melveo does.',
     'features.lead': 'For the coach and for the player, on real screens from the app. Pick the side you look from.',
@@ -1898,7 +1898,7 @@ export const ui = {
     'features.player.comeback.lead': 'See which stage of your return you are in and what comes next.',
     'features.player.comeback.p1': 'From no training through limited training back to matches.',
     'features.player.comeback.p2': 'The coach confirms each move to the next step.',
-    'features.player.comeback.p3': 'You keep reporting pain in the morning check-in.',
+    'features.player.comeback.p3': 'You keep reporting pain in your morning Tempo.',
     'features.player.comeback.alt1': 'Return-to-play steps, currently limited training',
     'features.player.climate.title': 'How things are in your team',
     'features.player.climate.lead': 'Short questions about the team climate, on a scale of 1 to 5.',
