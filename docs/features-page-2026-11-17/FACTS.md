@@ -75,6 +75,12 @@ měsíčně. Přidělování programů hráčům je bez limitu
 | Vlastní program z katalogu | MVP (od trenéra zdarma) | `personal.programs` |
 | Sedmičky (minihra) | Zdarma | `SevenMeters/SevenMeterModels.swift:21-82` |
 | Apple Watch: vlastní trénink s tepem | Zdarma | `MelveoWatch/WatchWorkout.swift:7-71` |
+| Docházka: potvrzení, znovu otevření, hráči vidí změny po novém potvrzení | Zdarma | `Sessions/SessionDetailView.swift:705-792` |
+| Taktická tabule: kroky, Přehrát, rozestavení obrany a útoku, půlka nebo celé hřiště | 10 zdarma, Playbook | `TacticsBoard/TacticBoardEditorView.swift:233-241,767-810`, `TacticsBoard/TacticBoardLineUpPicker.swift` |
+| Report hráče: statistiky, mapa střelby nebo zákroků, tep, akce podle hracího času | Zdarma | `PlayerMatchReport/PlayerMatchReportView.swift:139-150,219-224,282,383-397` |
+| Z reportu hráče odkaz na report zápasu; trenér ho potvrdí pro hráče, do té doby předběžný; rozpad výkonu útok, obrana, brankář | Zdarma | `PlayerMatchReportView.swift:45-50`, `MatchReport/MatchReportWorkspaceView.swift:1497-1517,2700-2714` |
+| Focus Check: 8 pokusů proti vlastnímu normálu | Zdarma | `PersonalHome/FocusCheckSheet.swift:5-10,57` |
+| Sedmičky: brankář se učí podle posledních střel, hodnosti podle série, rekord | Zdarma | `SevenMeters/SevenMeterKeeperLevel.swift:19`, `SevenMeters/SevenMeterCopy.swift:26-54` |
 
 ## Obrazovky
 
@@ -92,6 +98,17 @@ měsíčně. Přidělování programů hráčům je bez limitu
   match-recent, report-court, report-goal, coach-tests, injury-card,
   injury-ostrc, opponent-prep. Potřebují přihlášení hráčky, zápas s událostmi,
   zranění, testy a živé tepy na stacku.
+
+- Přefoceno 30. 11. na main `23321486b` v obou jazycích (demo tým na lokálním
+  stacku, #45 a #46): checkin-bodymap, player-rtp, climate-pulse, player-comms,
+  coach-tests, injury-card, injury-ostrc, match-court, report-court,
+  report-goal, opponent-prep, attendance, minigames, player-match-report,
+  anglicky editor-cards. Taktická tabule jen česky: anglické UI má české
+  zkratky postů (`TacticBoardEditorScreen.swift:81`), anglicky zůstává karta.
+- Nepřefoceno: live-hr (lokálně jen ukázkové tepy z Debug), match-recent
+  (čipy brankáře zkrácené na G…), zprávy (lokálně nejde spustit šifrování),
+  živý trénink s nákresem (nákres jen u běžícího cvičení). Zůstávají
+  starší snímky nebo karty bez obrázku.
 
 Bez videa a bez známých vad aplikace (soupiska je oříznutá pod hlavičkou kvůli
 překryvu nadpisu a čipu týmu).
