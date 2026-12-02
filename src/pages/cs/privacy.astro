@@ -349,9 +349,14 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
         <tr>
           <td>Anthropic, PBC</td>
-          <td>Volitelné AI shrnutí zápasu po výslovném potvrzení uživatele.
-            Odesílá se pouze souhrn zápasových událostí a iniciály hráčů;
-            nikdy wellness, HRV ani video. Data nejsou použita k trénování modelů.</td>
+          <td>Volitelný AI komentář zápasu po výslovném potvrzení uživatele.
+            Předáváme jen tyto údaje zápasu: sport, datum a čas začátku, název
+            zápasu zkrácený na počáteční písmena slov, skóre a jeho průběh,
+            týmové statistiky a hodnocení herního výkonu, události s herním
+            časem (například góly, střely, zákroky a tresty) včetně zóny hřiště
+            a branky, iniciály a pozice hráčů a jejich souhrnné statistiky.
+            Celá jména, poznámky, check-iny, tep, HRV, zdravotní údaje ani
+            video nepředáváme. Data nejsou použita k trénování modelů.</td>
           <td>USA — DPA a standardní smluvní doložky</td>
         </tr>
         <tr>
