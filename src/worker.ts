@@ -1,6 +1,6 @@
 /**
- * melveo-web Worker entry — currently a pure pass-through to the
- * static-assets binding.
+ * melveo-web Worker entry — serves the Android association and passes other
+ * requests through to the static-assets binding.
  *
  * History: this file previously hosted POST /api/lead, a Resend-
  * backed inbox endpoint used by App Store "notify me" and Pilot
@@ -22,13 +22,39 @@
  */
 
 interface Env {
+  MELVEO_ANDROID_APP_SIGNING_SHA256?: string;
   ASSETS: { fetch: (req: Request) => Promise<Response> };
+}
+
+function androidAssetLinks(request: Request, rawFingerprint?: string): Response {
+  if (request.method !== 'GET' && request.method !== 'HEAD') {
+    return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
+  }
+  const fingerprint = rawFingerprint?.trim().toUpperCase() ?? '';
+  const configured = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(fingerprint);
+  const links = configured ? [{
+    relation: ['delegate_permission/common.handle_all_urls'],
+    target: {
+      namespace: 'android_app',
+      package_name: 'app.melveo.android',
+      sha256_cert_fingerprints: [fingerprint],
+    },
+  }] : [];
+  return new Response(request.method === 'HEAD' ? null : JSON.stringify(links), {
+    status: configured ? 200 : 404,
+    headers: {
+      'Content-Type': 'application/json',
+      'Cache-Control': configured ? 'public, max-age=300' : 'no-store',
+      'X-Content-Type-Options': 'nosniff',
+    },
+  });
 }
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    // No API routes currently; everything proxies through to static
-    // assets. Future endpoints land here (see header comment).
+    if (new URL(request.url).pathname === '/.well-known/assetlinks.json') {
+      return androidAssetLinks(request, env.MELVEO_ANDROID_APP_SIGNING_SHA256);
+    }
     return env.ASSETS.fetch(request);
   },
 };

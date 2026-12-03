@@ -3,11 +3,8 @@
 # Workers + Static Assets config for the melveo.app marketing site.
 #
 # Deployed to a Cloudflare Worker named `melveo-web` with the static
-# build output (dist/) bound as ASSETS, plus a minimal TypeScript
-# Worker entry that currently just passes every request through to
-# the static-assets binding. The Worker remains in place (vs.
-# switching to a Pages-style static-only deploy) so future API
-# routes can land here without re-wiring wrangler.
+# build output (dist/) bound as ASSETS. The Worker also serves the
+# Android association at /.well-known/assetlinks.json.
 #
 # Auto-deploy is wired through Workers Builds — every push to main
 # on the matk0shub/melveo-web GitHub repo runs `bun install &&
@@ -44,6 +41,7 @@ directory = "./dist"
 binding = "ASSETS"
 not_found_handling = "404-page"
 html_handling = "auto-trailing-slash"
+run_worker_first = ["/.well-known/assetlinks.json"]
 
 # ─────────────────────────────────────────────────────────────────
 # History note: this file previously declared LEAD_NOTIFY_TO /
@@ -51,7 +49,7 @@ html_handling = "auto-trailing-slash"
 # LEAD_RATE_LIMIT KV binding for the POST /api/lead endpoint. Those
 # were retired 2026-05-18 along with the on-page lead forms (audit
 # cleanup — the in-page UI was 582 lines of unrendered code). The
-# Worker is now a pure static-assets pass-through.
+# Android association is handled separately from the static assets.
 #
 # To bring an API endpoint back:
 #   1. Add the route in src/worker.ts (before env.ASSETS.fetch).

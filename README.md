@@ -135,3 +135,9 @@ team_app's reference_resend_setup memory).
 - App repo: `../melveo-app` (planning under `docs/planning/`)
 - Doc 177 fáze D — web hosting plan in app repo
 - Doc 178 — handoff contract between the two repos
+
+## Android App Links
+
+Set `MELVEO_ANDROID_APP_SIGNING_SHA256` under `[vars]` in `wrangler.toml` to the colon-separated SHA-256 fingerprint of the Play App Signing certificate for `app.melveo.android`. Use the app signing certificate shown in Play Console. Check that `/.well-known/assetlinks.json` returns the association directly over HTTPS for melveo.app and www.melveo.app. The route returns HTTP 404 with an empty JSON array until a valid fingerprint is configured. The Apple association and browser invitation paths continue to use their existing routes.
+
+[Android website associations](https://developer.android.com/training/app-links/configure-assetlinks)
