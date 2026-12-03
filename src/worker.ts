@@ -32,8 +32,12 @@ function androidAssetLinks(request: Request, rawFingerprint?: string): Response 
   }
   const fingerprint = rawFingerprint?.trim().toUpperCase() ?? '';
   const configured = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(fingerprint);
+  const relations = ['delegate_permission/common.handle_all_urls'];
+  if (new URL(request.url).hostname === 'melveo.app') {
+    relations.push('delegate_permission/common.get_login_creds');
+  }
   const links = configured ? [{
-    relation: ['delegate_permission/common.handle_all_urls'],
+    relation: relations,
     target: {
       namespace: 'android_app',
       package_name: 'app.melveo.android',
