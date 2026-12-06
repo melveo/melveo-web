@@ -7,7 +7,8 @@
           { "/": "/checkout/success", "comment": "Stripe checkout success returns to app" },
           { "/": "/checkout/success/*", "comment": "With session_id query" },
           { "/": "/i/*", "comment": "Invite redeem deep link" },
-          { "/": "/j/*", "comment": "Team QR join deep link" }
+          { "/": "/j/*", "comment": "Team QR join deep link" },
+          { "/": "/library-content", "comment": "Shared library item" }
         ]
       }
     ]

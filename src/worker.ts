@@ -56,7 +56,17 @@ function androidAssetLinks(request: Request, rawFingerprint?: string): Response 
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    if (new URL(request.url).pathname === '/.well-known/assetlinks.json') {
+    const url = new URL(request.url);
+    if (url.pathname === '/library-content' && (request.method === 'GET' || request.method === 'HEAD')) {
+      const target = new URL('/library-content', 'https://app.melveo.app');
+      const id = url.searchParams.get('id');
+      if (id !== null) target.searchParams.set('id', id);
+      return new Response(null, {
+        status: 302,
+        headers: { Location: target.href, 'Cache-Control': 'no-store', 'Referrer-Policy': 'no-referrer' },
+      });
+    }
+    if (url.pathname === '/.well-known/assetlinks.json') {
       return androidAssetLinks(request, env.MELVEO_ANDROID_APP_SIGNING_SHA256);
     }
     return env.ASSETS.fetch(request);
