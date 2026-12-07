@@ -24,7 +24,7 @@
  * prices are intentionally higher and are not shown here.
  */
 
-import { testFlightUrl, useTranslations, type Lang } from '../i18n/ui';
+import { appStoreUrl, useTranslations, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -197,12 +197,9 @@ const notifyHref = (plan: Plan) =>
                       )}
                     </div>
 
-                    {/* Free plans go to the verified TestFlight beta. Paid plans
-                        are not on sale yet, so they only ask to be told at
-                        launch — no fake Buy button. */}
                     <a
                       class:list={['hero-pill pricing-card-cta', !free && 'pricing-card-cta--primary']}
-                      href={free ? testFlightUrl : notifyHref(plan)}
+                      href={free ? appStoreUrl : notifyHref(plan)}
                       {...(free ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
                     >
                       <span class="hero-pill-shimmer" aria-hidden="true"></span>

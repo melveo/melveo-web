@@ -1,7 +1,7 @@
 ---
 import HelpFigure from './HelpFigure.astro';
 import HelpShell from './HelpShell.astro';
-import { testFlightUrl, ui, useTranslations, type Lang } from '../i18n/ui';
+import { appStoreUrl, ui, useTranslations, type Lang } from '../i18n/ui';
 
 type Topic = 'install' | 'coach' | 'player' | 'match' | 'billing' | 'faq';
 
@@ -74,10 +74,6 @@ const topicTitleKeys: Record<Topic, string> = {
 
     {topic === 'install' && (
       <>
-        <aside class="help-callout">
-          <h2>{t('help.install.betaTitle')}</h2>
-          <p>{t('help.install.betaBody')}</p>
-        </aside>
         <section class="help-section">
           <h2>{t('help.install.stepsTitle')}</h2>
           <ol class="help-steps" aria-label={t('help.stepsLabel')}>
@@ -88,7 +84,7 @@ const topicTitleKeys: Record<Topic, string> = {
               </li>
             ))}
           </ol>
-          <a class="help-primary-link" href={testFlightUrl} target="_blank" rel="noopener noreferrer">
+          <a class="help-primary-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer">
             {t('help.install.cta')} <span aria-hidden="true">↗</span>
           </a>
         </section>
