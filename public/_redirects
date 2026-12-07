@@ -19,6 +19,10 @@
 /cs                  /cs/                    301
 /en                  /en/                    301
 
+# Instagram bio short links.
+/hazena  /cs/hazena/  302
+/handball  /en/handball/  302
+
 # Universal Link path for invite codes. The AASA file declares /i/* as a
 # Universal Link target, so iOS with the app opens it directly. Browsers
 # without the app (Android, desktop) continue to the web player surface on
@@ -29,3 +33,13 @@
 # /i/*: AASA declares /j/* so iOS with the app opens it directly; every other
 # browser goes to app.melveo.app/join/<token> (plan 519 W0.1).
 /j/*                 https://app.melveo.app/join/:splat      302
+
+# Announced legal URLs now resolve to the effective texts.
+/cs/terms-upcoming /cs/terms/ 301
+/cs/terms-upcoming/ /cs/terms/ 301
+/cs/privacy-upcoming /cs/privacy/ 301
+/cs/privacy-upcoming/ /cs/privacy/ 301
+/en/terms-upcoming /en/terms/ 301
+/en/terms-upcoming/ /en/terms/ 301
+/en/privacy-upcoming /en/privacy/ 301
+/en/privacy-upcoming/ /en/privacy/ 301

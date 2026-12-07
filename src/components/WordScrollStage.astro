@@ -21,8 +21,10 @@ const remainingSteps = Math.max(1, endIndex - startIndex);
 const scrollFriction = 1.65;
 const scrollDistance = `${remainingSteps * 6.09375 * scrollFriction}rem`;
 const scrollDistanceTablet = `${remainingSteps * 5.4375 * scrollFriction}rem`;
-const scrollDistanceMobile = `${remainingSteps * 3.125 * scrollFriction}rem`;
-const scrollDistanceSmall = `${remainingSteps * 2.375 * scrollFriction}rem`;
+const scrollDistanceMobile = `${remainingSteps * 5 * scrollFriction}rem`;
+const scrollDistanceSmall = `${remainingSteps * 4.5 * scrollFriction}rem`;
+// Phones size the type so the longest phrase fits one line.
+const longestWord = Math.max(...words.map((word) => word.length));
 const hueStart = 205;
 const hueEnd = 178;
 const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
@@ -34,7 +36,7 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
   data-word-scroll-stage
   data-start-index={startIndex}
   data-end-index={endIndex}
-  style={`--word-scroll-count: ${words.length}; --word-scroll-active-index: ${startIndex}; --word-scroll-distance: ${scrollDistance}; --word-scroll-distance-tablet: ${scrollDistanceTablet}; --word-scroll-distance-mobile: ${scrollDistanceMobile}; --word-scroll-distance-small: ${scrollDistanceSmall};`}
+  style={`--word-scroll-count: ${words.length}; --word-scroll-active-index: ${startIndex}; --word-scroll-distance: ${scrollDistance}; --word-scroll-distance-tablet: ${scrollDistanceTablet}; --word-scroll-distance-mobile: ${scrollDistanceMobile}; --word-scroll-distance-small: ${scrollDistanceSmall}; --word-scroll-longest: ${longestWord};`}
 >
   <div class="word-scroll-stage__pin">
     <div class="word-scroll-stage__inner">
@@ -56,6 +58,16 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
             </li>
           ))}
         </ul>
+        {/* Phones only: a fixed cyan lens the phrases scroll through. Its
+            copy of the list is the dark in-box text; both lists share
+            --word-scroll-active-index, so they move as one. */}
+        <div class="word-scroll-stage__lens">
+          <ul class="word-scroll-stage__lens-list">
+            {words.map((word) => (
+              <li class="word-scroll-stage__lens-item">{word}</li>
+            ))}
+          </ul>
+        </div>
       </div>
     </div>
   </div>
@@ -283,6 +295,10 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
       color-mix(in oklch, var(--word-accent) 46%, transparent);
   }
 
+  .word-scroll-stage__lens {
+    display: none;
+  }
+
   .word-scroll-stage__sr-only {
     position: absolute;
     width: 1px;
@@ -307,12 +323,13 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
   }
 
   /*
-    Below 860px the prefix + word list can no longer share a row
-    cleanly: long phrases ("rozhodnutí trenéra.", "what to change
-    in the plan.") overflow the viewport's width cap and bleed
-    horizontally through the pinned prefix, making it look as if
-    the active word passes through "Trenér ví." / "Coach knows.".
-    Stack them vertically and centre the list under the prefix.
+    Phones (2026-10-26): picker-wheel layout. The cyan lens sits fixed
+    one row under the prefix; phrases scroll through it continuously
+    (no stop-and-jump), the lens width follows the phrase in it, and
+    the dark in-box text is a second copy of the list clipped by the
+    lens. One dimmed row above, two below, soft-masked — nothing is
+    cut by a hard edge and nothing passes through the prefix. Type is
+    sized so the longest phrase fits one line (~0.56em per glyph).
   */
   @media (max-width: 860px) {
     .word-scroll-stage {
@@ -321,10 +338,14 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
 
     .word-scroll-stage__inner {
       flex-direction: column;
-      gap: 0.22em;
+      gap: 0.1em;
       padding-inline: 1rem;
-      font-size: clamp(2rem, 5.6vw, 2.85rem);
-      line-height: 1.22;
+      font-size: clamp(
+        1.25rem,
+        calc((100vw - 2rem) / (var(--word-scroll-longest, 20) * 0.56 + 0.6)),
+        2.6rem
+      );
+      line-height: 1.25;
       text-align: center;
     }
 
@@ -332,47 +353,95 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
       line-height: 1.1;
     }
 
-    /*
-      In column mode the prefix sits above the viewport; if the
-      viewport keeps `overflow: visible` (as on desktop) the faded
-      items above the active one bleed upward and overlap the
-      prefix line. Clip vertically so only the active word renders
-      under the prefix — this is the real fix for the "Spojí gets
-      centred and words pass through it" bug on phones.
-    */
     .word-scroll-stage__list-viewport {
+      container-type: inline-size;
       width: 100%;
-      max-width: 94vw;
+      max-width: none;
+      height: 5em;
       overflow: hidden;
+      mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        rgba(0, 0, 0, 0.5) 0.6em,
+        #000 1.25em,
+        #000 2.5em,
+        rgba(0, 0, 0, 0.55) 3.75em,
+        transparent 100%
+      );
+      -webkit-mask-image: linear-gradient(
+        to bottom,
+        transparent 0,
+        rgba(0, 0, 0, 0.5) 0.6em,
+        #000 1.25em,
+        #000 2.5em,
+        rgba(0, 0, 0, 0.55) 3.75em,
+        transparent 100%
+      );
     }
 
     .word-scroll-stage__list {
+      top: 0;
       width: 100%;
-      max-width: 94vw;
-      left: 50%;
+      max-width: none;
       transform: translate3d(
-        -50%,
-        calc(-0.625em - (var(--word-scroll-active-index) * 1.25em)),
+        0,
+        calc(1.25em - (var(--word-scroll-active-index) * 1.25em)),
         0
       );
     }
 
-    .word-scroll-stage__item,
-    .word-scroll-stage__word {
-      width: 100%;
-      max-width: 94vw;
+    .word-scroll-stage__item {
+      --word-boxed: 0;
+      width: fit-content;
+      margin-inline: auto;
       text-align: center;
+      background: transparent;
+      box-shadow: none;
+      opacity: clamp(0.25, calc(1 - var(--word-distance, 0) * 0.42), 1);
+      filter: none;
+      will-change: opacity;
     }
-  }
 
-  @media (max-width: 480px) {
-    .word-scroll-stage {
-      --word-scroll-distance: var(--word-scroll-distance-small);
+    .word-scroll-stage__word {
+      text-shadow: none;
     }
 
-    .word-scroll-stage__inner {
-      gap: 0.18em;
-      font-size: clamp(1.25rem, 5.4vw, 1.85rem);
+    .word-scroll-stage__lens {
+      display: block;
+      position: absolute;
+      top: 1.25em;
+      left: 50%;
+      width: var(--word-lens-width, 6em);
+      height: 1.25em;
+      overflow: hidden;
+      border-radius: 0.34em;
+      background: color-mix(in srgb, var(--color-accent-primary) 92%, transparent);
+      box-shadow: 0 0 22px color-mix(in srgb, var(--color-accent-primary) 38%, transparent);
+      transform: translateX(-50%);
+      pointer-events: none;
+    }
+
+    .word-scroll-stage__lens-list {
+      position: absolute;
+      top: 0;
+      left: 50%;
+      width: 100cqw;
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      color: oklch(0.2 0.03 220);
+      white-space: nowrap;
+      transform: translate3d(
+        -50%,
+        calc(var(--word-scroll-active-index) * -1.25em),
+        0
+      );
+      will-change: transform;
+    }
+
+    .word-scroll-stage__lens-item {
+      height: 1.25em;
+      text-align: center;
     }
   }
 
@@ -388,6 +457,8 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
   const clampWordScroll = (value: number, min: number, max: number) =>
     Math.min(Math.max(value, min), max);
 
+  const mobileWordScroll = window.matchMedia('(max-width: 860px)');
+
   const updateWordScrollStages = () => {
     document.querySelectorAll<HTMLElement>('[data-word-scroll-stage]').forEach((root) => {
       const startIndex = Number(root.getAttribute('data-start-index') || 0);
@@ -395,18 +466,78 @@ const hueStep = (hueEnd - hueStart) / Math.max(1, words.length - 1);
       const rect = root.getBoundingClientRect();
       const scrollableDistance = Math.max(1, root.offsetHeight - window.innerHeight);
       const progress = clampWordScroll(-rect.top / scrollableDistance, 0, 1);
-      const activeIndex = startIndex + progress * (endIndex - startIndex);
+      let activeIndex = startIndex + progress * (endIndex - startIndex);
 
-      root.style.setProperty('--word-scroll-active-index', activeIndex.toFixed(4));
+      if (mobileWordScroll.matches) {
+        /*
+          Phones: continuous motion with a pull toward each phrase
+          (35 % linear, 65 % smoothstep per slot) — it never stops
+          dead, it slows while a phrase sits in the lens and crosses
+          the lens edge quickly.
+          The rendered index then eases toward that target per frame,
+          so coarse touch-scroll steps still read as one glide.
+        */
+        const base = Math.floor(activeIndex);
+        const f = activeIndex - base;
+        const target = base + 0.35 * f + 0.65 * f * f * (3 - 2 * f);
+        mobileTargets.set(root, target);
+        return;
+      }
 
-      root.querySelectorAll<HTMLElement>('.word-scroll-stage__item').forEach((item, index) => {
-        const distance = Math.abs(index - activeIndex);
-        const focus = clampWordScroll(1 - distance * 1.08, 0, 1);
-
-        item.style.setProperty('--word-distance', distance.toFixed(4));
-        item.style.setProperty('--word-focus', focus.toFixed(4));
-      });
+      paintWordScroll(root, activeIndex);
     });
+
+    if (mobileWordScroll.matches && !mobileGlideFrame) {
+      mobileGlideFrame = window.requestAnimationFrame(glideMobileWordScroll);
+    }
+  };
+
+  const paintWordScroll = (root: HTMLElement, activeIndex: number) => {
+    root.style.setProperty('--word-scroll-active-index', activeIndex.toFixed(4));
+
+    const items = root.querySelectorAll<HTMLElement>('.word-scroll-stage__item');
+    items.forEach((item, index) => {
+      const distance = Math.abs(index - activeIndex);
+      const focus = clampWordScroll(1 - distance * 1.08, 0, 1);
+
+      item.style.setProperty('--word-distance', distance.toFixed(4));
+      item.style.setProperty('--word-focus', focus.toFixed(4));
+    });
+
+    if (mobileWordScroll.matches && items.length) {
+      // Lens width follows the phrase in it.
+      const base = clampWordScroll(Math.floor(activeIndex), 0, items.length - 1);
+      const next = Math.min(base + 1, items.length - 1);
+      const f = activeIndex - base;
+      const widthOf = (item: HTMLElement) =>
+        (item.querySelector<HTMLElement>('.word-scroll-stage__word')?.offsetWidth ?? 0) +
+        parseFloat(getComputedStyle(item).fontSize) * 0.6;
+      const width = widthOf(items[base]) * (1 - f) + widthOf(items[next]) * f;
+      root.style.setProperty('--word-lens-width', `${width.toFixed(1)}px`);
+    }
+  };
+
+  const mobileTargets = new Map<HTMLElement, number>();
+  const mobileCurrent = new Map<HTMLElement, number>();
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let mobileGlideFrame = 0;
+
+  const glideMobileWordScroll = () => {
+    mobileGlideFrame = 0;
+    let moving = false;
+
+    mobileTargets.forEach((target, root) => {
+      const current = mobileCurrent.get(root) ?? target;
+      const next = reducedMotion.matches ? target : current + (target - current) * 0.22;
+      const settled = Math.abs(target - next) < 0.001;
+      const value = settled ? target : next;
+
+      mobileCurrent.set(root, value);
+      paintWordScroll(root, value);
+      if (!settled) moving = true;
+    });
+
+    if (moving) mobileGlideFrame = window.requestAnimationFrame(glideMobileWordScroll);
   };
 
   let wordScrollFrame = 0;

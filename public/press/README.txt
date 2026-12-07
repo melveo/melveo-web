@@ -7,8 +7,12 @@ SOUBORY / FILES
   melveo-mark-ink.svg, melveo-mark-white.svg  samotná značka / mark only
   melveo-wordmark-ink.svg, -white.svg         samotný nápis / wordmark only
   melveo-appicon-cyan-rounded.svg, melveo-appicon-1024.png   ikona aplikace / app icon
-  melveo-iphone-*.png, melveo-ipad-*.png      screenshoty aplikace (demo tým, žádná data skutečných hráčů)
-                                              app screenshots (demo team, no real player data)
+  screenshots/melveo-iphone-*.png, melveo-ipad-*.png
+                                              screenshoty aktuální aplikace v plném rozlišení,
+                                              ukázkový tým se simulovanými daty, žádná data skutečných hráčů
+                                              full-resolution screenshots of the current app,
+                                              demo team with simulated data, no real player data
+                                              (melveo-press-kit.zip: česky / melveo-press-kit-en.zip: English)
 
 PRAVIDLA POUŽITÍ
   - Kolem loga nechte volné místo alespoň na výšku míčku ze značky.
@@ -23,13 +27,14 @@ USAGE RULES
   - Do not use screenshots or logos found elsewhere.
 
 BARVY / COLOURS
-  Ink                         #1B2831
-  Cyan (světlé / light bg)    #00D4E8
+  Ink                         #06161B
+  Cyan (světlé / light bg)    #00C2DB
   Cyan (tmavé / dark bg)      #00F0FF
+  Azur ikona / icon gradient  #00F0FF → #0094B3
   Bílá / White                #F4FBFC
 
 PÍSMO / TYPE
-  Comfortaa (wordmark), Inter (text)
+  Comfortaa Bold nakloněná o 14° (nápis) / leaned 14° (wordmark), Inter (text)
 
 KONTAKT / CONTACT
   hello@melveo.app

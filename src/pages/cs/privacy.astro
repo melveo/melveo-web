@@ -15,11 +15,10 @@ import PageHeader from '../../components/PageHeader.astro';
  *   - Zákon č. 89/2012 Sb., občanský zákoník
  *   - Apple App Store Review Guideline 5.1.1
  *
- * Pre-první-velký-klient bude advokát review (per rev.3 Q4).
- * Tento text je dobrý baseline pro pilot, ne pro enterprise smlouvy.
+ * Osobní předplatné na webu a v App Store (melveo-app #1606, #1654):
+ * žádné klubové licence.
  */
 
-const lastUpdated = '2026-08-14';
 ---
 
 <BaseLayout
@@ -29,7 +28,7 @@ const lastUpdated = '2026-08-14';
 >
   <PageHeader lang="cs" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Účinnost · {lastUpdated}</p>
+    <p class="legal-eyebrow">Účinnost · 2026-11-09</p>
     <h1 class="legal-h1">Ochrana osobních údajů</h1>
     <p class="legal-lead">
       Tento dokument popisuje, jaké osobní údaje shromažďujeme prostřednictvím
@@ -64,12 +63,12 @@ const lastUpdated = '2026-08-14';
     <ul>
       <li><strong>Aplikace</strong> — mobilní aplikace Melveo pro iOS/iPadOS.</li>
       <li><strong>Web</strong> — webové stránky <code>melveo.app</code>.</li>
-      <li><strong>Klub</strong> — sportovní organizace, která uzavřela smlouvu
-        o licenci.</li>
-      <li><strong>Hráč</strong> — fyzická osoba pozvaná klubem do týmu;
-        uživatel aplikace.</li>
-      <li><strong>Trenér / staff</strong> — fyzická osoba pověřená klubem
-        správou týmu.</li>
+      <li><strong>Hráč</strong> — fyzická osoba, která používá aplikaci jako
+        hráčka nebo hráč, sama nebo jako člen týmu.</li>
+      <li><strong>Trenér</strong> — fyzická osoba, která používá aplikaci
+        jako trenér nebo člen realizačního týmu a vede tým.</li>
+      <li><strong>Rodič</strong> — zákonný zástupce propojený s dítětem
+        do 15 let (kapitola 10).</li>
       <li><strong>Wellness check-in</strong> — denní samohodnocení hráče
         (energie, spánek, bolestivost, nálada, motivace) na škále 1–5.</li>
     </ul>
@@ -82,8 +81,7 @@ const lastUpdated = '2026-08-14';
       <li>Jméno a příjmení</li>
       <li>E-mailová adresa</li>
       <li>Identifikátor uživatele (UUID generovaný systémem)</li>
-      <li>Role v klubu (hráč / trenér / manager / klubový administrátor /
-        majitel klubu)</li>
+      <li>Role (hráč, trenér) a funkce v týmu (zakladatel, správce, člen)</li>
       <li>Volitelně: profilová fotografie, lokalizace (cs/en)</li>
     </ul>
 
@@ -105,8 +103,10 @@ const lastUpdated = '2026-08-14';
 
     <h3>3.3. Údaje ze zařízení a senzorů (volitelné, pouze se souhlasem)</h3>
     <ul>
-      <li>Apple Health: spánek, tep, klidový tep, HRV, kroky a dokončené
-        aktivity, které uživatel v iOS Health výslovně zpřístupní aplikaci</li>
+      <li>Apple Health: HRV, klidový a aktivitní tep, kroky, dokončené aktivity,
+        aktivní energie, vzdálenosti a hodnocení úsilí, které uživatel výslovně
+        zpřístupní aplikaci. Aplikace tato data pouze čte. Spánek se zadává
+        ručně v check-inu; z Apple Health jej tato verze neimportuje.</li>
       <li>Polar (volitelné): ranní měření HRV a tepová frekvence během aktivity</li>
     </ul>
 
@@ -118,10 +118,37 @@ const lastUpdated = '2026-08-14';
     </ul>
     <p>
       Zápasové video se nepoužívá k biometrické identifikaci ani k reklamě.
-      Je dostupné pouze oprávněným členům stejného klubového prostoru.
+      Je dostupné oprávněnému realizačnímu týmu a aktivním hráčům stejného
+      týmu v dokončeném reportu. Po odebrání přístupu nelze získat nový
+      přehrávací odkaz; již vydaný krátkodobý odkaz může fungovat až do
+      vypršení platnosti.
     </p>
 
-    <h3>3.5. Provozní a technické údaje</h3>
+    <h3>3.5. Zprávy (týmový chat)</h3>
+    <p>
+      Zprávy si píšou jen členové stejného týmu. Text, reakce, potvrzení
+      o přečtení a přílohy (fotky, videa, dokumenty) se šifrují end to end
+      protokolem MLS přímo v zařízení. Server Melveo jejich obsah nepřečte.
+    </p>
+    <ul>
+      <li>K doručení server zpracovává, kdo je ve kterém vlákně, který účet
+        a zařízení zprávu poslal, čas, velikost a veřejné klíče zařízení.
+        Notifikace neobsahují text zprávy, jméno ani náhled.</li>
+      <li>Přílohy server drží zašifrované jen do stažení všemi příjemci,
+        nejdéle 45 dní. Historie zůstává v zařízeních.</li>
+      <li>Záloha: klíč pro obnovení se uloží do vaší klíčenky iCloud, Melveo
+        ho nedostane. Historie zpráv se tímto klíčem šifrovaná zálohuje na
+        server Melveo, fotky a videa do vašeho soukromého úložiště iCloud.
+        Bez klíče zálohu nepřečte nikdo, ani Melveo.</li>
+      <li>Nahlášení: odešlete podpoře Melvea text vybraných zpráv, otisk
+        a velikost příloh (soubor ne), důvod, případnou poznámku
+        a kryptografický důkaz, kdo zprávu poslal. Hlášení čte jen podpora
+        Melvea, ne trenér ani tým.</li>
+      <li>Blokování: server ukládá, koho jste zablokovali, aby vám zablokovaný
+        nemohl psát soukromě.</li>
+    </ul>
+
+    <h3>3.6. Provozní a technické údaje</h3>
     <ul>
       <li>Čas přihlášení, IP adresa (zpracována pouze pro detekci podvodu,
         neukládá se déle než 30 dní)</li>
@@ -135,14 +162,32 @@ const lastUpdated = '2026-08-14';
         jen tehdy, když ji uživatel sám vyexportuje a předá podpoře.</li>
     </ul>
 
-    <h3>3.6. Údaje pro účely platby (pouze klubů)</h3>
+    <h3>3.7. Údaje o předplatném a platbách</h3>
+    <p>
+      Při nákupu po spuštění předplatného zpracuje webovou platbu Stripe a
+      platbu v App Store Apple. Veřejný prodej zatím připravujeme.
+    </p>
     <ul>
-      <li>Fakturační údaje klubu (název, IČO, adresa)</li>
-      <li>Stripe Customer ID (samotné údaje o kartě nikdy
-        nezpracováváme — vše drží Stripe Inc.)</li>
+      <li><strong>Nákup na webu:</strong> tarif, stav, období, cena a doklady,
+        identifikátor zákazníka a předplatného u Stripe, kdo platí a kdo
+        předplatné dostal (u nákupu rodiče pro dítě rodič a dítě) a potvrzení,
+        že je plátci alespoň 15 let, nebo platí jako zletilý zákonný zástupce dítěte mladšího 15 let, a žádost
+        o zahájení plnění ve lhůtě pro odstoupení. Údaje o kartě
+        vidí jen Stripe, my ne.</li>
+      <li><strong>Nákup v aplikaci:</strong> platbu zpracovává
+        <strong>Apple jako samostatný správce</strong> podle svých zásad
+        ochrany soukromí. Vaše Apple ID, platební metodu ani adresu
+        nedostáváme. Od Applu dostáváme jen údaje o transakci: identifikátor
+        transakce, produkt, datum nákupu a konce období, stav obnovy, zda jde
+        o zkušební dobu, zemi App Store, cenu a případné vrácení peněz. Aby šlo
+        nákup přiřadit k vašemu účtu, předá aplikace Applu náhodný
+        identifikátor účtu pro nákup. Jiné údaje o vás Applu neposíláme.</li>
+      <li><strong>Zkušební doba:</strong> evidujeme využití zkoušky
+        v hráčské nebo trenérské rodině tarifů pro ověření nároku na webu.
+        O způsobilosti pro úvodní nabídku v App Store rozhoduje Apple.</li>
     </ul>
 
-    <h3>3.7. Cookies a podobné technologie</h3>
+    <h3>3.8. Cookies a podobné technologie</h3>
     <ul>
       <li>Nezbytné ukládání — např. uložení volby souhlasu v prohlížeči
         (<code>melveo:consent</code>) a bezpečnostní či provozní prvky webu.</li>
@@ -176,6 +221,15 @@ const lastUpdated = '2026-08-14';
           <td>Oprávněný zájem — odst. 1 písm. f)</td>
         </tr>
         <tr>
+          <td>Předplatné na webu a v App Store, přiřazení nákupu k účtu,
+            vrácení peněz</td>
+          <td>Plnění smlouvy — odst. 1 písm. b)</td>
+        </tr>
+        <tr>
+          <td>Jedna zkušební doba na osobu a rodinu tarifů</td>
+          <td>Oprávněný zájem — odst. 1 písm. f)</td>
+        </tr>
+        <tr>
           <td>Plnění zákonných povinností (účetnictví)</td>
           <td>Právní povinnost — odst. 1 písm. c)</td>
         </tr>
@@ -198,23 +252,26 @@ const lastUpdated = '2026-08-14';
 
     <h2>5. Princip agregace dat (privacy by design)</h2>
     <p>
-      Trenéři a klubové vedení pracují s <strong>týmovými agregáty a
-      signály</strong> (průměry, počty odeslaných check-inů, přítomné
-      varovné příznaky) za celý tým. Individuální wellness vstup zůstává
-      oddělený od klubového reportingu. Tato pravidla jsou zakotvena v
-      interním dokumentu „doc 174 §3" a vynucována na úrovni databáze
-      (RLS politiky a SECURITY DEFINER RPC funkce).
+      Trenéři týmu pracují s <strong>týmovými přehledy a signály</strong>
+      (průměry, počty odeslaných check-inů, přítomné varovné příznaky).
+      Individuální údaje o zdraví hráčky vidí jen v rozsahu sdílení, který
+      hráčka (do 15 let rodič) povolí. Pravidla jsou vynucována na úrovni
+      databáze (RLS politiky a SECURITY DEFINER RPC funkce).
     </p>
     <p>
-      Hráč má přístup pouze ke svým vlastním datům. Klub má přístup k
-      agregovaným reportům za své týmy a k údajům, které jsou nezbytné pro
-      roli trenéra nebo klubového administrátora.
+      Hráč má přístup ke svým vlastním datům a jako aktivní člen týmu také
+      k souhrnu dokončeného reportu, jeho časové ose a videu. Tepovou
+      frekvenci v týmovém reportu vidí pouze realizační tým. Trenér může
+      v konkrétním reportu povolit přidávání a úpravy vlastních tagů; hráč
+      nemůže měnit cizí tagy, společný zdroj videa ani srovnání času. Odebrání
+      tohoto povolení blokuje další úpravy. Melveo nemá kluby ani klubové
+      licence, takže žádná organizace nad týmem k údajům přístup nemá.
     </p>
     <p>
       Melveo neposkytuje výsledek, který by sám o sobě představoval právně
       závazné nebo obdobně významné automatizované rozhodnutí podle čl. 22
-      GDPR. Výstupy aplikace slouží jako podpůrný kontext pro trenéra,
-      realizační tým a klub.
+      GDPR. Výstupy aplikace slouží jako podpůrný kontext pro trenéra
+      a realizační tým.
     </p>
 
     <h2>6. Doba uchování</h2>
@@ -223,17 +280,32 @@ const lastUpdated = '2026-08-14';
         účet a údaje navázané na jeho identitu odstraní. Výjimkou jsou pouze
         záznamy, které musíme uchovat z právního důvodu, uvedené níže.</li>
       <li>Wellness check-iny a osobní sportovní data: po dobu používání účtu
-        nebo členství v klubu; při smazání účtu se odstraní nebo nevratně
+        nebo členství v týmu; při smazání účtu se odstraní nebo nevratně
         oddělí od identity podle vlastnictví daného týmového záznamu.</li>
       <li>Účetní a fakturační údaje: 10 let dle zákona č. 235/2004 Sb.
         o DPH a zákona č. 563/1991 Sb. o účetnictví</li>
+      <li>Údaje o předplatném a transakcích z webu i App Store: po dobu
+        předplatného a 3 roky po jeho konci kvůli reklamacím a vrácení
+        peněz</li>
       <li>Provozní údaje (IP, crash logs): nejdéle 30 dní</li>
       <li>Události používání produktu: pouze po dobu uděleného souhlasu;
         odvoláním souhlasu v aplikaci se dosavadní události účtu ihned smažou</li>
       <li>Zápasové video a vytvořené klipy: do smazání oprávněným uživatelem
-        nebo ukončení příslušného týmového prostoru. Po požadavku na smazání
+        nebo ukončení příslušného týmového prostoru. Vyrenderované soubory
+        exportů se automaticky odstraňují po 90 dnech. Po požadavku na smazání
         je zdroj i odvozené soubory odstraněn řízeným mazacím procesem; krátce
         zůstává jen technický záznam nutný k dokončení a auditu mazání.</li>
+      <li>Zprávy: v zařízeních účastníků, dokud je nesmažou. Šifrované
+        přílohy na serveru do stažení všemi příjemci, nejdéle 45 dní.</li>
+      <li>Nahlášení zpráv: 12 měsíců od podání, pak se smažou. Déle jen
+        hlášení, které podpora zajistí jako důkaz, například pro policii.</li>
+      <li>Zprávy po smazání účtu: server smaže vaše zařízení, klíče
+        a šifrovanou zálohu historie. Aplikace smaže klíč pro obnovení
+        z klíčenky iCloud a šifrované zálohy fotek a videí z vašeho iCloudu,
+        pokud smažete účet na zařízení přihlášeném do iCloudu. Jinak je
+        smažete sami v Nastavení iCloudu. Zprávy, které už byly doručeny
+        ostatním, jim zůstanou pod označením Smazaný účet; z cizích zařízení
+        je smazat nejde.</li>
       <li>Souhlas s cookies: do odvolání nebo do změny verze souhlasového
         nastavení</li>
       <li>Analytická a marketingová data: dle nastavení daného nástroje
@@ -261,7 +333,7 @@ const lastUpdated = '2026-08-14';
         </tr>
         <tr>
           <td>Stripe Payments Europe Ltd.</td>
-          <td>Zpracování plateb klubů</td>
+          <td>Platby předplatného kartou na webu</td>
           <td>EU/Irsko</td>
         </tr>
         <tr>
@@ -276,16 +348,27 @@ const lastUpdated = '2026-08-14';
           <td>EU/USA — DPF</td>
         </tr>
         <tr>
-          <td>OpenAI Ireland Ltd. / OpenAI</td>
-          <td>Volitelné AI shrnutí zápasu po výslovném potvrzení uživatele.
-            Odesílá se pouze souhrn zápasových událostí a iniciály hráčů;
-            nikdy wellness, HRV ani video. Data nejsou použita k trénování modelů.</td>
-          <td>EU/USA — DPA a příslušné smluvní záruky</td>
+          <td>Anthropic, PBC</td>
+          <td>Volitelný AI komentář zápasu po výslovném potvrzení uživatele.
+            Předáváme jen tyto údaje zápasu: sport, datum a čas začátku, název
+            zápasu zkrácený na počáteční písmena slov, skóre a jeho průběh,
+            týmové statistiky a hodnocení herního výkonu, události s herním
+            časem (například góly, střely, zákroky a tresty) včetně zóny hřiště
+            a branky, iniciály a pozice hráčů a jejich souhrnné statistiky.
+            Celá jména, poznámky, check-iny, tep, HRV, zdravotní údaje ani
+            video nepředáváme. Data nejsou použita k trénování modelů.</td>
+          <td>USA — DPA a standardní smluvní doložky</td>
         </tr>
         <tr>
           <td>Apple Inc.</td>
           <td>App Store, push notifikace, App Privacy</td>
           <td>USA — DPF</td>
+        </tr>
+        <tr>
+          <td>Apple (App Store) <em>(samostatný správce)</em></td>
+          <td>Prodej předplatného v aplikaci. Platbu zpracovává Apple sám,
+            od nás dostane jen náhodný identifikátor účtu pro nákup.</td>
+          <td>podle zásad Applu</td>
         </tr>
         <tr>
           <td>Google LLC <em>(po souhlasu)</em></td>
@@ -348,13 +431,33 @@ const lastUpdated = '2026-08-14';
 
     <h2>10. Děti pod 15 let</h2>
     <p>
-      Mnoho mládežnických klubů má hráče mladší 15 let. V souladu s § 11
-      zákona č. 110/2019 Sb. zpracováváme osobní údaje takových hráčů
-      pouze s výslovným souhlasem zákonného zástupce. Klub odpovídá
-      za získání tohoto souhlasu před pozváním hráče do aplikace.
-      Pokud klub používá Melveo pro mládežnický tým, musí zajistit, aby
-      zákonný zástupce rozuměl účelu zpracování a rozsahu sdílení v rámci
-      klubu.
+      Melveo mohou používat i děti mladší 15 let, s týmem i bez něj.
+      Souhlas se zpracováním jejich údajů o zdraví dává podle § 7 zákona
+      č. 110/2019 Sb. zákonný zástupce. Od 15 let dává souhlas hráčka
+      nebo hráč sám.
+    </p>
+    <p>
+      Rodiče do aplikace vždy pozve dítě, a to e-mailem, odkazem nebo QR
+      kódem, případně ho pozve trenér. Rodič se k dítěti sám připojit
+      nemůže. Rodič se přihlásí ověřeným e-mailem a prohlásí, že je
+      zákonný zástupce dítěte a soud mu rodičovskou odpovědnost neomezil.
+      Doklady nechceme, ukládáme jen záznam kroků (kdo, kdy, verze textu).
+      Do souhlasu rodiče má dítě zamčené části aplikace s údaji o zdraví
+      (Tempo, bolest, tep).
+    </p>
+    <p>
+      Dítě vždy vidí, kdo je k němu připojený, a vazbu může jedním
+      klepnutím pozastavit. Rodič nevidí denní údaje o zdraví, jen rozpis,
+      docházku, dostupnost a zranění. Datum narození potřebujeme, aby hranice
+      15 let platila přesně. Od 15 let rozhoduje hráčka sama o uvedených souhlasech s údaji o zdraví a jejich sdílením; rodičovský přístup v Melveu končí.
+    </p>
+    <p>
+      Od 15 let si uživatel pořídí předplatné i zkušební dobu sám a vidí
+      nabídku s cenou. Při neznámém věku se nákup nenabízí. Pro dítě mladší
+      15 let kupuje na webu zletilý rodič ze svého účtu, jen
+      s aktivní vazbou k dítěti; evidujeme rodiče jako plátce a dítě jako
+      toho, kdo předplatné dostal. V App Store se nákupy dětí v Rodinném
+      sdílení řídí pravidly Applu a údaje o nich zůstávají u Applu.
     </p>
 
     <h2>11. Bezpečnost</h2>
@@ -396,7 +499,7 @@ const lastUpdated = '2026-08-14';
         </tr>
         <tr>
           <td>Marketing</td>
-          <td>Reklamní měření a oslovování relevantních klubů.</td>
+          <td>Reklamní měření a oslovování hráčů a trenérů.</td>
           <td>Ano.</td>
         </tr>
       </tbody>

@@ -1,7 +1,7 @@
 ---
 import HelpFigure from './HelpFigure.astro';
 import HelpShell from './HelpShell.astro';
-import { testFlightUrl, ui, useTranslations, type Lang } from '../i18n/ui';
+import { appStoreUrl, ui, useTranslations, type Lang } from '../i18n/ui';
 
 type Topic = 'install' | 'coach' | 'player' | 'match' | 'billing' | 'faq';
 
@@ -74,10 +74,6 @@ const topicTitleKeys: Record<Topic, string> = {
 
     {topic === 'install' && (
       <>
-        <aside class="help-callout">
-          <h2>{t('help.install.betaTitle')}</h2>
-          <p>{t('help.install.betaBody')}</p>
-        </aside>
         <section class="help-section">
           <h2>{t('help.install.stepsTitle')}</h2>
           <ol class="help-steps" aria-label={t('help.stepsLabel')}>
@@ -88,7 +84,7 @@ const topicTitleKeys: Record<Topic, string> = {
               </li>
             ))}
           </ol>
-          <a class="help-primary-link" href={testFlightUrl} target="_blank" rel="noopener noreferrer">
+          <a class="help-primary-link" href={appStoreUrl} target="_blank" rel="noopener noreferrer">
             {t('help.install.cta')} <span aria-hidden="true">↗</span>
           </a>
         </section>
@@ -250,6 +246,26 @@ const topicTitleKeys: Record<Topic, string> = {
             <HelpFigure wide src="/images/help/match-player-report.webp" width={1488} height={1125} alt={t('help.match.reportAlt')} caption={t('help.match.reportCaption')} />
           </div>
         </section>
+        <section class="help-section" id="match-video">
+          <h2>{t('help.match.video.title')}</h2>
+          <p class="help-section__lead">{t('help.match.video.lead')}</p>
+          <ol class="help-steps" aria-label={t('help.stepsLabel')}>
+            {[1, 2, 3].map((number) => (
+              <li>
+                <span class="help-step__number" aria-hidden="true">{String(number).padStart(2, '0')}</span>
+                <div><h3>{tr(`help.match.video.step${number}.title`)}</h3><p>{tr(`help.match.video.step${number}.body`)}</p></div>
+              </li>
+            ))}
+          </ol>
+          <div class="help-tool-grid">
+            {['access', 'delete', 'retention'].map((item) => (
+              <div><h3>{tr(`help.match.video.${item}.title`)}</h3><p>{tr(`help.match.video.${item}.body`)}</p></div>
+            ))}
+          </div>
+          <a class="help-secondary-link" href={isCs ? '/cs/privacy/' : '/en/privacy/'}>
+            {t('help.match.video.privacyLink')} <span aria-hidden="true">→</span>
+          </a>
+        </section>
       </>
     )}
 
@@ -279,7 +295,7 @@ const topicTitleKeys: Record<Topic, string> = {
 
     {topic === 'faq' && (
       <section class="help-section help-faq-list">
-        {Array.from({ length: 6 }, (_, index) => index + 1).map((number) => (
+        {Array.from({ length: 10 }, (_, index) => index + 1).map((number) => (
           <details>
             <summary><span>{tr(`help.faq.q${number}`)}</span><span class="help-faq-icon" aria-hidden="true">+</span></summary>
             <p>{tr(`help.faq.a${number}`)}</p>
