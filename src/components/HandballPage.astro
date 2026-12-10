@@ -1,6 +1,6 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { useTranslations, testFlightUrl, type Lang } from '../i18n/ui';
+import { useTranslations, appStoreUrl, type Lang } from '../i18n/ui';
 
 interface Props {
   lang: Lang;
@@ -44,7 +44,7 @@ const features = [
       <div class="handball-details">
         <p class="handball-lead text-pretty text-[var(--color-text-secondary)]">{t('handball.lead')}</p>
         <div class="mt-5">
-          <a class="hero-pill handball-primary" href={testFlightUrl} target="_blank" rel="noopener">
+          <a class="hero-pill handball-primary" href={appStoreUrl} target="_blank" rel="noopener">
             <span class="hero-pill-content">{t('handball.ctaPrimary')}</span>
           </a>
           <div class="handball-install flex flex-wrap items-center gap-x-2 text-xs text-[var(--color-text-secondary)]">
