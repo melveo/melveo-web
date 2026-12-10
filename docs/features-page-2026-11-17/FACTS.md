@@ -43,9 +43,9 @@ tarifu nemají štítek, limity se píšou jako základ a bez limitu v Playbooku
 - Sledování spánku a napojení Oura, WHOOP, Garmin, Polar Flow/AccessLink: v
   aplikaci není (`HRVWellnessContractTests.swift:22`, `ActivityImportConnector.swift:57-63`),
   jen v plánech bez termínu (`docs/planning/08_mvp_scope_and_backlog.md:71-72`).
-- Hodnocení rubrikou, sekce Zápasy a Rozvoj ve výkonnostním profilu, cíle s komentáři
-  trenéra, export: jen Debug nebo vypnuté (`PlayerTestingContracts.swift:5-23`).
-- Že trenér vidí cíle hráče. HRV na hodinkách.
+- Hodnocení rubrikou, sekce Zápasy a Rozvoj ve výkonnostním profilu, export: jen Debug
+  nebo vypnuté (`PlayerTestingContracts.swift:5-23`).
+- HRV na hodinkách.
 
 ## Limity trenéra na základním tarifu (Throw-off)
 
@@ -85,7 +85,7 @@ měsíčně. Přidělování programů hráčům je bez limitu
 | Výkonnostní profil: radar 0 až 100 ze 7 oblastí testů, referenční rozsahy (ne percentil), poslední výsledek a rekord | Zdarma | `PlayerTestingProfileSections.swift:5-7`, `PlayerTestingAreaRadar.swift:3,16,66-76`, `project.yml:196` |
 | Profil: graf vývoje, srovnání s loňskem, verdikt proti typické chybě testu | Momentum | `personal.trends.advanced`, `PlayerTestingResultsSurface.swift:80-91`, `PlayerTestingTrendViews.swift:4-23,303-337` |
 | Normy pro věk (24 norem, 4 testy) | MVP (hráč), Playbook (trenér) | `personal.testing.norms`, `team.testing.norms`, `20261104_018_testing_norms_mvp.sql:139-163` |
-| Cíle rozvojové i výkonnostní (číselný cíl testu do termínu), společný limit: 1 aktivní v základu, 3 s Momentum, 5 s MVP (stav 30. 11.) | Zdarma s limitem, víc s Momentum a MVP | `personal.goals`, `package_benefits.md:7-9,14` (melveo-app 465fc5b9f) |
+| Cíle (stav 10. 12., melveo-app#3594): cíl jedním řádkem, kroky jako checklist, volitelně propojení s testem (cílová hodnota a termín), sdílení s trenérem a jeho komentáře; společný limit 1 aktivní v základu, 3 s Momentum, 5 s MVP | Zdarma s limitem, víc s Momentum a MVP | `personal.goals`, `Features/Goals/Goals.swift`, `GoalTestLink.swift`, `entitlements.md` Aktivní cíle hráče, `20261209_966_player_goals.sql` (canShare podle souhlasu, ne tarifu) |
 | Sedmičky (minihra) | Zdarma | `SevenMeters/SevenMeterModels.swift:21-82` |
 | Apple Watch: vlastní trénink s tepem | Zdarma | `MelveoWatch/WatchWorkout.swift:7-71` |
 | Docházka: potvrzení, znovu otevření, hráči vidí změny po novém potvrzení | Zdarma | `Sessions/SessionDetailView.swift:705-792` |
