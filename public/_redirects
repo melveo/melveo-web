@@ -34,6 +34,12 @@
 # browser goes to app.melveo.app/join/<token> (plan 519 W0.1).
 /j/*                 https://app.melveo.app/join/:splat      302
 
+# Universal Link path for shared library content. The AASA file declares
+# /library-content, so iOS with the app opens it directly; every other browser
+# continues to the read-only page on app.melveo.app. Cloudflare keeps the ?id=
+# query string on the redirect.
+/library-content     https://app.melveo.app/library-content  302
+
 # Announced legal URLs now resolve to the effective texts.
 /cs/terms-upcoming /cs/terms/ 301
 /cs/terms-upcoming/ /cs/terms/ 301
