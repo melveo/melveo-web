@@ -213,10 +213,12 @@ import PageHeader from '../../components/PageHeader.astro';
         app (Account, Connected apps). Players and parents do not turn it
         on.</li>
       <li>About a player, the connector shares only what the coach needs for
-        this work: name and nickname, position, shirt number, lineups,
-        assigned training and its doses. Health data never go through the
-        connector, not even with consent: no heart rate, HRV, morning
-        check-in, RPE, pain, injuries or reason for absence.</li>
+        this work: name and nickname, position and shirt number, which
+        training is assigned and when, its doses without the coach's note,
+        and match lineups and results. Never, not even with a parent's
+        consent: health data (heart rate, HRV, morning check-in, pain,
+        injuries), RPE, completion and skipping of training and the reasons,
+        reasons for absence, event notes or the coach's note in a dose.</li>
       <li><strong>Players aged 15 or over:</strong> sharing is on from the
         moment they join a team, based on the legitimate interest of the club
         and the coach in preparing training and matches (Section 4). The
@@ -309,8 +311,8 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
         <tr>
           <td>Claude connector: a player's data in the coach's AI tool (name,
-            nickname, position, shirt number, lineups, assigned training and
-            doses; never health data)</td>
+            nickname, position, shirt number, assignments, doses without the
+            note, match lineups and results; never health data)</td>
           <td>Players aged 15 or over: legitimate interest of the club and the
             coach in preparing training, the season and matches, Art. 6(1)(f),
             with the right to object (Section 3.9). Under 15 and of unknown
