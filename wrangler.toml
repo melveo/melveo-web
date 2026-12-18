@@ -57,3 +57,8 @@ run_worker_first = ["/.well-known/assetlinks.json", "/library-content"]
 #      [[kv_namespaces]] here and `wrangler secret put NAME` for
 #      anything sensitive (API keys never go in this file).
 # ─────────────────────────────────────────────────────────────────
+
+[vars]
+# Public Play App Signing fingerprints for app.melveo.android.
+# Classical Android 16 and earlier, classical Android 17+, then post-quantum Android 17+.
+MELVEO_ANDROID_APP_SIGNING_SHA256 = "7D:94:37:F6:E1:28:30:D4:35:C8:50:BE:F7:99:4E:33:38:F9:F3:F1:27:F1:7F:2F:06:45:8E:D7:35:76:6C:99,38:7B:8A:FD:FD:EF:27:63:E2:79:50:0F:FB:5C:CF:47:30:A5:39:94:70:AB:2A:02:BD:F7:5D:EF:A0:50:CC:BA,74:53:23:0C:C8:C8:E7:26:08:38:C7:A3:C0:85:CF:0B:16:7B:35:6F:D1:A3:BB:47:4B:91:BA:6C:41:A8:B8:D7"
