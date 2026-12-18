@@ -28,7 +28,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="cs" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Účinnost · 2026-11-09</p>
+    <p class="legal-eyebrow">Účinnost · 2026-12-18</p>
     <h1 class="legal-h1">Ochrana osobních údajů</h1>
     <p class="legal-lead">
       Tento dokument popisuje, jaké osobní údaje shromažďujeme prostřednictvím
@@ -202,6 +202,47 @@ import PageHeader from '../../components/PageHeader.astro';
       bezpečně a konzistentně fungovat.
     </p>
 
+    <h3>3.9. Konektor pro AI nástroje trenéra (Claude)</h3>
+    <p>
+      Trenér si může k Melveu připojit svůj účet Claude od společnosti
+      Anthropic, PBC. Claude pak jménem trenéra čte a mění to, co trenér
+      smí číst a měnit v aplikaci: týmy, kalendář, plány tréninků, knihovnu,
+      sezónu, zápasy a sestavy a přidělení tréninků hráčkám.
+    </p>
+    <ul>
+      <li>Konektor zapíná trenér sám přihlášením ke svému účtu Melveo a může
+        ho kdykoli odpojit v Claude nebo v aplikaci Melveo (Účet, Připojené
+        aplikace). Hráčka ani rodič ho nezapínají.</li>
+      <li>Údaje o hráčce jdou přes konektor jen tehdy, když zvlášť souhlasila
+        s předáním do AI nástrojů trenéra. Od 15 let souhlasí hráčka sama
+        v aplikaci (Účet, Oprávnění), do 15 let rodič přes odkaz, který
+        dostane e-mailem. Souhlas rodiče platí i po 15. narozeninách, dokud
+        ho hráčka nezmění nebo neodvolá. Pak jde jen to, co trenér vidí
+        v aplikaci v rozsahu sdílení, který hráčka (do 15 let rodič)
+        nastavila: jméno, pozice a číslo dresu, účast a dostupnost, sestavy,
+        přidělené tréninky a individuální úpravy včetně poznámky trenéra,
+        plnění přidělených tréninků, RPE, vynechání a jeho důvod, důvod
+        omluvy, tep, ranní pocit, bolest a zranění.</li>
+      <li>Bez tohoto souhlasu konektor o hráčce vrátí jen technický
+        identifikátor, žádné jméno ani jiné údaje. Souhlas jde odmítnout
+        i kdykoli odvolat a trenér pak údaje dál vidí v aplikaci.</li>
+      <li>Údaje, které si Claude přes konektor přečte, opouštějí Melveo
+        a ukládají se v účtu trenéra u Anthropic v USA (kapitola 8). Za ně
+        odpovídá trenér jako samostatný správce. Jak dlouho je Anthropic
+        uchovává a zda je smí použít ke zlepšování svých modelů, určuje tarif
+        a nastavení trenérova účtu Claude a podmínky Anthropic, ne Melveo.</li>
+      <li>Melveo tyto kopie nevidí, nesmaže je ani je nezahrne do exportu
+        dat. Odvolání souhlasu nebo smazání účtu v Melveu zastaví další
+        předávání. Po odvolání souhlasu, odchodu hráčky z týmu nebo smazání
+        jejího účtu upozorníme trenéry, kterým konektor její údaje předal,
+        aby je ze svého AI nástroje smazali. O smazání toho, co už je
+        v Claude, můžete trenéra požádat i sami.</li>
+      <li>Každé použití konektoru, i pouhé čtení, zaznamenáváme (kdo, kdy,
+        jaký nástroj a objekt, výsledek) kvůli bezpečnosti a dohledatelnosti
+        a záznamy uchováváme 12 měsíců. Obsah konverzace trenéra s Claude
+        nevidíme.</li>
+    </ul>
+
     <h2>4. Účel zpracování a právní základ (čl. 6 GDPR)</h2>
     <p>Osobní údaje zpracováváme pro tyto účely:</p>
     <table class="legal-table">
@@ -246,6 +287,25 @@ import PageHeader from '../../components/PageHeader.astro';
         <tr>
           <td>Apple Health / Polar integrace a citlivé wellness signály</td>
           <td>Souhlas — odst. 1 písm. a) + čl. 9 odst. 2 písm. a)</td>
+        </tr>
+        <tr>
+          <td>Tep a trénink (záznamy tréninku, kardio, import z Apple Zdraví,
+            HRV, klidový tep, tepové zóny, váha pro výpočet kalorií), u dětí
+            do 15 let stejně jako u dospělých</td>
+          <td>Souhlas uživatele, který měření sám spustí nebo povolí, i dítěte
+            do 15 let bez souhlasu rodiče, odst. 1 písm. a) + čl. 9 odst. 2
+            písm. a)</td>
+        </tr>
+        <tr>
+          <td>Konektor pro Claude: čtení a změny týmu, kalendáře, plánů
+            a přidělení na pokyn trenéra</td>
+          <td>Plnění smlouvy s trenérem, odst. 1 písm. b)</td>
+        </tr>
+        <tr>
+          <td>Konektor pro Claude: údaje hráčky v AI nástroji trenéra (jméno,
+            týmové, výkonové a zdravotní údaje)</td>
+          <td>Souhlas hráčky, do 15 let rodiče, odst. 1 písm. a) + čl. 9
+            odst. 2 písm. a)</td>
         </tr>
       </tbody>
     </table>
@@ -310,6 +370,9 @@ import PageHeader from '../../components/PageHeader.astro';
         nastavení</li>
       <li>Analytická a marketingová data: dle nastavení daného nástroje
         (Google Analytics: 14 měsíců, Meta Pixel: typicky 90 dní)</li>
+      <li>Konektor pro Claude: připojení do odpojení, nejdéle 90 dní; záznamy
+        o použití konektoru 12 měsíců. Kopie v účtu Claude trenéra jsou mimo
+        dosah Melvea (kapitola 3.9).</li>
     </ul>
 
     <h2>7. Příjemci a zpracovatelé</h2>
@@ -360,6 +423,15 @@ import PageHeader from '../../components/PageHeader.astro';
           <td>USA — DPA a standardní smluvní doložky</td>
         </tr>
         <tr>
+          <td>Anthropic, PBC</td>
+          <td>Volitelný AI návrh vývojového cíle po výslovném potvrzení
+            uživatele. Předáváme jen text, který uživatel odešle AI, zvolený
+            typ návrhu a jazyk aplikace. Jméno, tým, věk, další cíle, tréninky,
+            poznámky ani zdravotní údaje nepředáváme. Data nejsou použita
+            k trénování modelů.</td>
+          <td>USA, DPA a standardní smluvní doložky</td>
+        </tr>
+        <tr>
           <td>Apple Inc.</td>
           <td>App Store, push notifikace, App Privacy</td>
           <td>USA — DPF</td>
@@ -382,6 +454,15 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
       </tbody>
     </table>
+    <p>
+      <strong>AI nástroj trenéra (konektor pro Claude).</strong> Když trenér
+      připojí konektor (kapitola 3.9), předáváme na jeho pokyn údaje týmu do
+      jeho účtu Claude u Anthropic, PBC. Tady Anthropic nejedná jako náš
+      zpracovatel a řádky Anthropic v tabulce výše se na tuto cestu
+      nevztahují. Příjemcem je trenér jako samostatný správce; vztah
+      s Anthropic má podle podmínek svého účtu Claude. Melveo neurčuje, jak
+      trenér nebo Anthropic s předanými údaji dál nakládá.
+    </p>
 
     <h2>8. Předávání mimo EU/EHP</h2>
     <p>
@@ -393,6 +474,16 @@ import PageHeader from '../../components/PageHeader.astro';
         Framework — DPF)</li>
       <li>nebo standardními smluvními doložkami (SCCs) podle čl. 46 GDPR</li>
     </ul>
+    <p>
+      U konektoru pro Claude (kapitola 3.9) odcházejí údaje, které si trenér
+      vyžádá, ke společnosti Anthropic, PBC do USA. Údaje hráčky předáváme
+      jen na základě jejího výslovného souhlasu (do 15 let souhlasu rodiče)
+      podle čl. 49 odst. 1 písm. a) GDPR, údaje trenéra na základě jeho
+      výslovného souhlasu při připojení konektoru. Před souhlasem
+      upozorňujeme, že pro USA nemusí platit stejná ochrana jako v EU
+      a úřady v USA mohou mít k údajům přístup za jiných podmínek. Co se
+      s údaji v USA děje dál, určují podmínky trenérova účtu Claude.
+    </p>
     <p>
       U každého nového zpracovatele posuzujeme, zda je pro službu skutečně
       nezbytný, jaká data zpracovává a zda má odpovídající smluvní a technické
@@ -414,6 +505,10 @@ import PageHeader from '../../components/PageHeader.astro';
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>.</li>
       <li><strong>Na přenositelnost údajů</strong> — JSON export poskytuje
         strojově čitelný formát.</li>
+      <li><strong>U konektoru pro Claude</strong> (kapitola 3.9) se práva na
+        přístup, výmaz a export vůči Melveu týkají údajů v Melveu. Kopie,
+        které si trenér přenesl do svého účtu Claude, Melveo nevidí ani
+        nesmaže; tato práva tam uplatníte u trenéra.</li>
       <li><strong>Vznést námitku</strong> proti zpracování na základě
         oprávněného zájmu.</li>
       <li><strong>Odvolat souhlas</strong> kdykoliv, bez vlivu na zákonnost
@@ -433,23 +528,39 @@ import PageHeader from '../../components/PageHeader.astro';
     <p>
       Melveo mohou používat i děti mladší 15 let, s týmem i bez něj.
       Souhlas se zpracováním jejich údajů o zdraví dává podle § 7 zákona
-      č. 110/2019 Sb. zákonný zástupce. Od 15 let dává souhlas hráčka
-      nebo hráč sám.
+      č. 110/2019 Sb. zákonný zástupce, s výjimkou tepu a tréninku
+      popsaných níže. Od 15 let dává souhlas hráčka nebo hráč sám.
     </p>
     <p>
-      Rodiče do aplikace vždy pozve dítě, a to e-mailem, odkazem nebo QR
-      kódem, případně ho pozve trenér. Rodič se k dítěti sám připojit
-      nemůže. Rodič se přihlásí ověřeným e-mailem a prohlásí, že je
-      zákonný zástupce dítěte a soud mu rodičovskou odpovědnost neomezil.
-      Doklady nechceme, ukládáme jen záznam kroků (kdo, kdy, verze textu).
-      Do souhlasu rodiče má dítě zamčené části aplikace s údaji o zdraví
-      (Tempo, bolest, tep).
+      Dítě v aplikaci zadá e-mail rodiče a rodič dostane odkaz. Na webu
+      prohlásí, že je zákonný zástupce dítěte a soud mu rodičovskou
+      odpovědnost neomezil, a souhlas potvrdí nebo odmítne. Účet v Melveu
+      rodič nepotřebuje a k údajům dítěte přístup nemá. Doklady nechceme,
+      ukládáme jen záznam kroků (e-mail, kdy, verze textu, rozsah souhlasu). Do
+      souhlasu rodiče má dítě zamčené části aplikace s ostatními údaji
+      o zdraví (Tempo, ranní pocit, bolest, zranění, RPE).
     </p>
     <p>
-      Dítě vždy vidí, kdo je k němu připojený, a vazbu může jedním
-      klepnutím pozastavit. Rodič nevidí denní údaje o zdraví, jen rozpis,
-      docházku, dostupnost a zranění. Datum narození potřebujeme, aby hranice
-      15 let platila přesně. Od 15 let rozhoduje hráčka sama o uvedených souhlasech s údaji o zdraví a jejich sdílením; rodičovský přístup v Melveu končí.
+      Tep a trénink dítěte mladšího 15 let (záznamy tréninku, kardio, import
+      z Apple Zdraví, HRV a klidový tep, tepové zóny, váha pro výpočet
+      kalorií) zpracováváme stejně jako u dospělých, i bez souhlasu rodiče,
+      a ukládáme je na serveru Melvea. Rodič, který souhlas potvrdil, ho
+      může kdykoli odvolat přes odkaz pro správu souhlasu, který si nechá
+      poslat na svůj e-mail na stránce
+      <a href="https://app.melveo.app/parent/consent">app.melveo.app/parent/consent</a>;
+      tím se zastaví i zpracování tepu a trénink jde dál spustit bez tepu.
+      Jiný rodič nás může požádat na
+      <a href="mailto:hello@melveo.app">hello@melveo.app</a>. S trenérem
+      dítě tep a trénink sdílí jen se souhlasem rodiče. Bez známého data
+      narození se tep neukládá.
+    </p>
+    <p>
+      Dítě v aplikaci vidí, komu žádost o souhlas poslalo, a souhlas rodiče
+      může samo zastavit. Datum narození potřebujeme, aby hranice 15 let
+      platila přesně. Od 15 let rozhoduje hráčka sama o uvedených souhlasech
+      s údaji o zdraví a jejich sdílením. Souhlas rodiče s předáním údajů do
+      AI nástrojů trenéra (kapitola 3.9) platí i po 15. narozeninách, dokud
+      ho hráčka nezmění nebo neodvolá.
     </p>
     <p>
       Od 15 let si uživatel pořídí předplatné i zkušební dobu sám a vidí
