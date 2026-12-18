@@ -56,8 +56,8 @@ import PageHeader from '../../components/PageHeader.astro';
         player, alone or as a team member.</li>
       <li><strong>Coach</strong> — natural person using the app as a coach
         or staff member who runs a team.</li>
-      <li><strong>Parent</strong> — legal guardian linked to a child under
-        15 (Section 10).</li>
+      <li><strong>Parent</strong> — legal guardian of a child under 15 who
+        gives consent through a link sent by email (Section 10).</li>
       <li><strong>Wellness check-in</strong> — daily self-rating
         (energy, sleep, soreness, mood, motivation) on a 1–5 scale.</li>
     </ul>
@@ -163,9 +163,7 @@ import PageHeader from '../../components/PageHeader.astro';
     <ul>
       <li><strong>Website purchases:</strong> plan, status, period, price and
         invoices, Stripe customer and subscription IDs, who pays and who
-        receives the subscription (for a parent buying for a child, the parent
-        and the child) and the payer's confirmation of being at least 15 or
-        paying as the adult legal guardian of a child under 15, and the request to start performance within
+        receives the subscription, and the request to start performance within
         the withdrawal period. Card data are seen only by Stripe, not by
         us.</li>
       <li><strong>In-app purchases:</strong> payment is processed by
@@ -565,9 +563,8 @@ import PageHeader from '../../components/PageHeader.astro';
     <p>
       Users aged 15 or over may buy subscriptions and start trials themselves
       and see offers with a price. No purchase offer is shown if age is
-      unknown. For a child under 15, an adult parent buys on the website from
-      their own account, only with an active link to the child; we record the
-      parent as the payer and the child as the recipient. In the App Store,
+      unknown. A subscription for a child under 15 cannot be bought on the
+      website, not even from a parent's account. In the App Store,
       children's purchases in Family Sharing follow Apple's rules and the
       related data stay with Apple.
     </p>
