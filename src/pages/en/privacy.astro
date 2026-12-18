@@ -17,7 +17,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="en" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Effective · 2026-11-09</p>
+    <p class="legal-eyebrow">Effective · 2026-12-18</p>
     <h1 class="legal-h1">Privacy Policy</h1>
     <p class="legal-lead">
       This document describes which personal data we collect through the
@@ -198,6 +198,53 @@ import PageHeader from '../../components/PageHeader.astro';
       website needs them to operate safely and consistently.
     </p>
 
+    <h3>3.9. Connector for the coach's AI tools (Claude)</h3>
+    <p>
+      A coach can connect their own Claude account from Anthropic, PBC to
+      Melveo. Claude then reads and changes, on the coach's behalf, what the
+      coach may read and change in the app: teams, calendar, training plans,
+      library, season, matches and lineups, and training assignments to
+      players.
+    </p>
+    <ul>
+      <li>The coach turns the connector on by signing in to their Melveo
+        account and can disconnect it at any time in Claude or in the Melveo
+        app (Account, Connected apps). Players and parents do not turn it
+        on.</li>
+      <li>A player's data go through the connector only if she separately
+        agreed to sharing with the coach's AI tools. From 15 the player
+        agrees herself in the app (Account, Permissions); under 15 a parent
+        agrees through a link sent by email. A parent's consent stays valid
+        after the player turns 15 until she changes or withdraws it. Then
+        only what the coach sees in the app within the sharing scope the
+        player (under 15, the parent) set: name, position and shirt number,
+        attendance and availability, lineups, assigned training and
+        individual adjustments including the coach's note, completion of
+        assigned training, RPE, skipped training and its reason, reason for
+        absence, heart rate, morning check-in, pain and injuries.</li>
+      <li>Without that consent the connector returns only a technical
+        identifier for the player, no name and no other data. The consent
+        can be refused or withdrawn at any time, and the coach still sees the
+        data in the app.</li>
+      <li>Data Claude reads through the connector leave Melveo and are stored
+        in the coach's account with Anthropic in the USA (Section 8). The
+        coach is responsible for them as an independent controller. How long
+        Anthropic keeps them and whether it may use them to improve its
+        models depends on the plan and settings of the coach's Claude account
+        and on Anthropic's terms, not on Melveo.</li>
+      <li>Melveo does not see these copies, cannot delete them and does not
+        include them in the data export. Withdrawing consent or deleting your
+        Melveo account stops further sharing. After a withdrawal, when a
+        player leaves the team or deletes her account, we notify the coaches
+        who received her data through the connector to delete them from
+        their AI tool. You can also ask the coach yourself to delete data
+        already in Claude.</li>
+      <li>We log every use of the connector, reads included (who, when, which
+        tool and object, result) for security and traceability, and keep
+        these records for 12 months. We do not see the coach's conversation
+        with Claude.</li>
+    </ul>
+
     <h2>4. Purpose of processing and legal basis (GDPR Art. 6)</h2>
     <table class="legal-table">
       <thead>
@@ -238,6 +285,26 @@ import PageHeader from '../../components/PageHeader.astro';
         <tr>
           <td>Apple Health / Polar integration and sensitive wellness signals</td>
           <td>Consent — Art. 6(1)(a) + Art. 9(2)(a)</td>
+        </tr>
+        <tr>
+          <td>Heart rate and training (training records, cardio, Apple Health
+            import, HRV, resting heart rate, heart rate zones, weight for
+            calorie calculation), for children under 15 the same as for
+            adults</td>
+          <td>Consent of the user who starts or allows the measurement,
+            including a child under 15 without parental consent, Art. 6(1)(a)
+            + Art. 9(2)(a)</td>
+        </tr>
+        <tr>
+          <td>Claude connector: reading and changing team, calendar, plans and
+            assignments on the coach's instruction</td>
+          <td>Performance of the contract with the coach, Art. 6(1)(b)</td>
+        </tr>
+        <tr>
+          <td>Claude connector: a player's data in the coach's AI tool (name,
+            team, performance and health data)</td>
+          <td>Consent of the player, under 15 of the parent, Art. 6(1)(a)
+            + Art. 9(2)(a)</td>
         </tr>
       </tbody>
     </table>
@@ -306,6 +373,9 @@ import PageHeader from '../../components/PageHeader.astro';
         changes</li>
       <li>Analytics and marketing data: per the tool's settings (Google
         Analytics: 14 months, Meta Pixel: typically 90 days)</li>
+      <li>Claude connector: the connection until disconnected, at most 90
+        days; records of connector use 12 months. Copies in the coach's
+        Claude account are outside Melveo's reach (Section 3.9).</li>
     </ul>
 
     <h2>7. Recipients and processors</h2>
@@ -349,6 +419,15 @@ import PageHeader from '../../components/PageHeader.astro';
           <td>USA — DPA and Standard Contractual Clauses</td>
         </tr>
         <tr>
+          <td>Anthropic, PBC</td>
+          <td>Optional AI suggestion of a development goal after the user's
+            explicit confirmation. We share only the text the user sends to
+            AI, the chosen suggestion type and the app language. Name, team,
+            age, other goals, trainings, notes and health data are not shared.
+            Data is not used to train models.</td>
+          <td>USA, DPA and Standard Contractual Clauses</td>
+        </tr>
+        <tr>
           <td>Apple Inc.</td>
           <td>App Store, push notifications, App Privacy</td>
           <td>USA — DPF</td>
@@ -372,6 +451,16 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
       </tbody>
     </table>
+    <p>
+      <strong>The coach's AI tool (Claude connector).</strong> When a coach
+      connects the connector (Section 3.9), we share team data with their
+      Claude account at Anthropic, PBC on their instruction. In this case
+      Anthropic does not act as our processor, and the Anthropic rows in the
+      table above do not cover this path. The recipient is the coach as an
+      independent controller, who has their own relationship with Anthropic
+      under the terms of their Claude account. Melveo does not decide how the
+      coach or Anthropic further handle the shared data.
+    </p>
 
     <h2>8. International transfers</h2>
     <p>
@@ -382,6 +471,17 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>European Commission adequacy decision (Data Privacy Framework)</li>
       <li>or Standard Contractual Clauses (SCCs) under GDPR Art. 46</li>
     </ul>
+    <p>
+      With the Claude connector (Section 3.9), the data a coach requests go
+      to Anthropic, PBC in the USA. We share a player's data only with her
+      explicit consent (under 15, the parent's consent) under GDPR Art.
+      49(1)(a), and the coach's data with the coach's explicit consent when
+      connecting the connector. Before consent we explain that the USA may
+      not offer the same protection as the EU and that US authorities may
+      access the data under different conditions. What happens to the data
+      in the USA afterwards is governed by the terms of the coach's Claude
+      account.
+    </p>
     <p>
       For every new processor, we assess whether it is genuinely necessary
       for the service, what data it processes, and whether it provides
@@ -403,6 +503,10 @@ import PageHeader from '../../components/PageHeader.astro';
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>.</li>
       <li><strong>To data portability</strong> — JSON export provides a
         machine-readable format.</li>
+      <li><strong>For the Claude connector</strong> (Section 3.9), the rights
+        of access, erasure and export towards Melveo cover data held in
+        Melveo. Melveo cannot see or delete copies the coach moved into their
+        Claude account; exercise those rights with the coach.</li>
       <li><strong>To object</strong> to processing based on legitimate
         interest.</li>
       <li><strong>To withdraw consent</strong> at any time, without affecting
@@ -422,25 +526,41 @@ import PageHeader from '../../components/PageHeader.astro';
     <p>
       Children under 15 may use Melveo, with or without a team. Under §7
       of Czech Act No. 110/2019 Coll., consent to processing their health
-      data is given by a legal guardian. From 15, players give consent
-      themselves.
+      data is given by a legal guardian, except for heart rate and training
+      described below. From 15, players give consent themselves.
     </p>
     <p>
-      A parent is always invited by the child, by email, link or QR code,
-      or by a coach. A parent cannot connect to a child on their own. The
-      parent signs in with a verified email and declares that they are the
-      child's legal guardian and that no court has restricted their
-      parental responsibility. We do not ask for documents; we only keep a
-      record of the steps (who, when, text version). Until a parent
-      consents, the parts of the app with health data (Tempo, pain, heart
-      rate) stay locked for the child.
+      The child enters a parent's email in the app and the parent receives a
+      link. On the web the parent declares that they are the child's legal
+      guardian and that no court has restricted their parental
+      responsibility, and confirms or declines the consent. The parent does
+      not need a Melveo account and has no access to the child's data. We do
+      not ask for documents; we only keep a record of the steps (email,
+      when, text version, scope of consent). Until a parent consents, the
+      parts of the app with other health data (Tempo, morning check-in,
+      pain, injuries, RPE) stay locked for the child.
     </p>
     <p>
-      The child always sees who is connected and can pause the link with
-      one tap. A parent does not see daily health data, only the schedule,
-      attendance, availability and injuries. We need the full date of birth so the age of
-      15 applies exactly. From 15, players decide on these health-data and sharing consents
-      themselves, and parental access in Melveo ends.
+      We process the heart rate and training of a child under 15 (training
+      records, cardio, Apple Health import, HRV and resting heart rate, heart
+      rate zones, weight for calorie calculation) the same as for adults,
+      also without parental consent, and store them on the Melveo server. A
+      parent who confirmed the consent can withdraw it at any time through a
+      consent management link they request to their email at
+      <a href="https://app.melveo.app/parent/consent">app.melveo.app/parent/consent</a>;
+      this also stops heart rate processing, and training can still be
+      started without heart rate. Any other parent can ask us at
+      <a href="mailto:hello@melveo.app">hello@melveo.app</a>. The child
+      shares heart rate and training with the coach only with parental
+      consent. Without a known date of birth, heart rate is not stored.
+    </p>
+    <p>
+      In the app the child sees whom the consent request was sent to and can
+      stop the parent's consent themselves. We need the full date of birth so
+      the age of 15 applies exactly. From 15, players decide on these
+      health-data and sharing consents themselves. A parent's consent to
+      sharing with the coach's AI tools (Section 3.9) stays valid after the
+      player turns 15 until she changes or withdraws it.
     </p>
     <p>
       Users aged 15 or over may buy subscriptions and start trials themselves
