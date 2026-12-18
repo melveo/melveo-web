@@ -199,45 +199,53 @@ import PageHeader from '../../components/PageHeader.astro';
 
     <h3>3.9. Connector for the coach's AI tools (Claude)</h3>
     <p>
-      A coach can connect their own Claude account from Anthropic, PBC to
-      Melveo. Claude then reads and changes, on the coach's behalf, what the
-      coach may read and change in the app: teams, calendar, training plans,
+      A coach can connect their own Claude account from Anthropic (for users
+      in the EEA the provider is Anthropic Ireland, Limited) to Melveo.
+      Claude then reads and changes, on the coach's behalf, what the coach
+      may read and change in the app: teams, calendar, training plans,
       library, season, matches and lineups, and training assignments to
-      players.
+      players. The coach uses AI this way to create drills and training
+      sessions and to plan the season and matches.
     </p>
     <ul>
       <li>The coach turns the connector on by signing in to their Melveo
         account and can disconnect it at any time in Claude or in the Melveo
         app (Account, Connected apps). Players and parents do not turn it
         on.</li>
-      <li>A player's data go through the connector only if she separately
-        agreed to sharing with the coach's AI tools. From 15 the player
-        agrees herself in the app (Account, Permissions); under 15 a parent
-        agrees through a link sent by email. A parent's consent stays valid
-        after the player turns 15 until she changes or withdraws it. Then
-        only what the coach sees in the app within the sharing scope the
-        player (under 15, the parent) set: name, position and shirt number,
-        attendance and availability, lineups, assigned training and
-        individual adjustments including the coach's note, completion of
-        assigned training, RPE, skipped training and its reason, reason for
-        absence, heart rate, morning check-in, pain and injuries.</li>
-      <li>Without that consent the connector returns only a technical
-        identifier for the player, no name and no other data. The consent
-        can be refused or withdrawn at any time, and the coach still sees the
-        data in the app.</li>
+      <li>About a player, the connector shares only what the coach needs for
+        this work: name and nickname, position, shirt number, lineups,
+        assigned training and its doses. Health data never go through the
+        connector, not even with consent: no heart rate, HRV, morning
+        check-in, RPE, pain, injuries or reason for absence.</li>
+      <li><strong>Players aged 15 or over:</strong> sharing is on from the
+        moment they join a team, based on the legitimate interest of the club
+        and the coach in preparing training and matches (Section 4). The
+        player can turn it off at any time in the app or on the website in
+        Account, Permissions, or by email to
+        <a href="mailto:hello@melveo.app">hello@melveo.app</a>. This is an
+        objection under GDPR Art. 21; it applies immediately and does not
+        remove the player from the team. The coach still sees her data in the
+        app.</li>
+      <li><strong>Players under 15 or of unknown age:</strong> data are shared
+        only with a parent's consent, given through a link sent by email
+        (Section 10), which the parent can withdraw at any time.</li>
+      <li>When sharing is off, the connector returns only a technical
+        identifier for the player, no name and no other data.</li>
       <li>Data Claude reads through the connector leave Melveo and are stored
-        in the coach's account with Anthropic in the USA (Section 8). The
-        coach is responsible for them as an independent controller. How long
-        Anthropic keeps them and whether it may use them to improve its
-        models depends on the plan and settings of the coach's Claude account
-        and on Anthropic's terms, not on Melveo.</li>
+        in the coach's account with Anthropic, which may also process them in
+        the USA (Section 8). The coach is responsible for them as an
+        independent controller. How long Anthropic keeps them and whether it
+        may use them to improve its models depends on the plan and settings
+        of the coach's Claude account and on Anthropic's terms, not on
+        Melveo.</li>
       <li>Melveo does not see these copies, cannot delete them and does not
-        include them in the data export. Withdrawing consent or deleting your
-        Melveo account stops further sharing. After a withdrawal, when a
-        player leaves the team or deletes her account, we notify the coaches
-        who received her data through the connector to delete them from
-        their AI tool. You can also ask the coach yourself to delete data
-        already in Claude.</li>
+        include them in the data export. Turning sharing off, withdrawing a
+        parent's consent or deleting your Melveo account stops further
+        sharing. When sharing is turned off, consent is withdrawn, a player
+        leaves the team or deletes her account, we notify the coaches who
+        received her data through the connector to delete them from their AI
+        tool. You can also ask the coach yourself to delete data already in
+        Claude.</li>
       <li>We log every use of the connector, reads included (who, when, which
         tool and object, result) for security and traceability, and keep
         these records for 12 months. We do not see the coach's conversation
@@ -301,9 +309,12 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
         <tr>
           <td>Claude connector: a player's data in the coach's AI tool (name,
-            team, performance and health data)</td>
-          <td>Consent of the player, under 15 of the parent, Art. 6(1)(a)
-            + Art. 9(2)(a)</td>
+            nickname, position, shirt number, lineups, assigned training and
+            doses; never health data)</td>
+          <td>Players aged 15 or over: legitimate interest of the club and the
+            coach in preparing training, the season and matches, Art. 6(1)(f),
+            with the right to object (Section 3.9). Under 15 and of unknown
+            age: the parent's consent, Art. 6(1)(a)</td>
         </tr>
       </tbody>
     </table>
@@ -453,7 +464,7 @@ import PageHeader from '../../components/PageHeader.astro';
     <p>
       <strong>The coach's AI tool (Claude connector).</strong> When a coach
       connects the connector (Section 3.9), we share team data with their
-      Claude account at Anthropic, PBC on their instruction. In this case
+      Claude account at Anthropic on their instruction. In this case
       Anthropic does not act as our processor, and the Anthropic rows in the
       table above do not cover this path. The recipient is the coach as an
       independent controller, who has their own relationship with Anthropic
@@ -471,14 +482,15 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>or Standard Contractual Clauses (SCCs) under GDPR Art. 46</li>
     </ul>
     <p>
-      With the Claude connector (Section 3.9), the data a coach requests go
-      to Anthropic, PBC in the USA. We share a player's data only with her
-      explicit consent (under 15, the parent's consent) under GDPR Art.
-      49(1)(a), and the coach's data with the coach's explicit consent when
-      connecting the connector. Before consent we explain that the USA may
-      not offer the same protection as the EU and that US authorities may
-      access the data under different conditions. What happens to the data
-      in the USA afterwards is governed by the terms of the coach's Claude
+      With the Claude connector (Section 3.9), we share the data a coach
+      requests, on the coach's instruction, with the coach's Claude account.
+      For coaches in the EEA, Claude is provided by Anthropic Ireland,
+      Limited, which may also process the data at Anthropic, PBC in the USA.
+      Anthropic is not listed in the Data Privacy Framework and relies on
+      adequacy decisions and Standard Contractual Clauses under GDPR Art. 46
+      for transfers outside the EEA. The transfer therefore does not rely on
+      the consent of the player or the coach. What happens to the data in
+      the USA afterwards is governed by the terms of the coach's Claude
       account.
     </p>
     <p>
@@ -507,7 +519,10 @@ import PageHeader from '../../components/PageHeader.astro';
         Melveo. Melveo cannot see or delete copies the coach moved into their
         Claude account; exercise those rights with the coach.</li>
       <li><strong>To object</strong> to processing based on legitimate
-        interest.</li>
+        interest (Art. 21), by email to
+        <a href="mailto:hello@melveo.app">hello@melveo.app</a>. You can turn
+        off sharing with the coach's AI tools (Section 3.9) yourself in
+        Account, Permissions; it applies immediately.</li>
       <li><strong>To withdraw consent</strong> at any time, without affecting
         the lawfulness of processing before withdrawal. In-app product
         analytics can be disabled under Account → Privacy, which deletes the
@@ -557,9 +572,9 @@ import PageHeader from '../../components/PageHeader.astro';
       In the app the child sees whom the consent request was sent to and can
       stop the parent's consent themselves. We need the full date of birth so
       the age of 15 applies exactly. From 15, players decide on these
-      health-data and sharing consents themselves. A parent's consent to
-      sharing with the coach's AI tools (Section 3.9) stays valid after the
-      player turns 15 until she changes or withdraws it.
+      health-data and sharing consents themselves. From 15, sharing with the
+      coach's AI tools (Section 3.9) is based on legitimate interest and the
+      player can turn it off herself at any time.
     </p>
     <p>
       Users aged 15 or over may buy subscriptions and start trials themselves
