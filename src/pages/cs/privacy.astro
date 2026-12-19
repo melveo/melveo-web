@@ -202,19 +202,21 @@ import PageHeader from '../../components/PageHeader.astro';
       bezpečně a konzistentně fungovat.
     </p>
 
-    <h3>3.9. Konektor pro AI nástroje trenéra (Claude)</h3>
+    <h3>3.9. Konektor pro AI asistenty trenéra</h3>
     <p>
-      Trenér si může k Melveu připojit svůj účet Claude od společnosti
-      Anthropic (pro uživatele v EHP je poskytovatelem Anthropic Ireland,
-      Limited). Claude pak jménem trenéra čte a mění to, co trenér smí číst
+      Trenér si může k Melveu připojit svůj účet v AI asistentovi, kterého
+      používá. Podporujeme Claude od společnosti Anthropic (pro uživatele
+      v EHP je poskytovatelem Anthropic Ireland, Limited), ChatGPT od
+      společnosti OpenAI, Grok od společnosti xAI a Perplexity od
+      společnosti Perplexity AI. Asistent pak jménem trenéra čte a mění to, co trenér smí číst
       a měnit v aplikaci: týmy, kalendář, plány tréninků, knihovnu, sezónu,
       zápasy a sestavy a přidělení tréninků hráčkám. Trenér tak s pomocí AI
       tvoří cvičení a tréninky a plánuje sezónu a zápasy.
     </p>
     <ul>
       <li>Konektor zapíná trenér sám přihlášením ke svému účtu Melveo a může
-        ho kdykoli odpojit v Claude nebo v aplikaci Melveo (Účet, Připojené
-        aplikace). Hráčka ani rodič ho nezapínají.</li>
+        ho kdykoli odpojit ve svém asistentovi nebo v aplikaci Melveo (Účet,
+        Integrace). Hráčka ani rodič ho nezapínají.</li>
       <li>O hráčce jde přes konektor jen to, co trenér k této práci potřebuje:
         jméno a přezdívka, post a číslo dresu, jaké tréninky má přidělené
         a kdy, jejich dávky bez poznámky trenéra a sestavy a výsledky
@@ -234,22 +236,22 @@ import PageHeader from '../../components/PageHeader.astro';
         (kapitola 10) a může ho kdykoli odvolat.</li>
       <li>Když sdílení neběží, konektor o hráčce vrátí jen technický
         identifikátor, žádné jméno ani jiné údaje.</li>
-      <li>Údaje, které si Claude přes konektor přečte, opouštějí Melveo
-        a ukládají se v účtu trenéra u Anthropic, který je může zpracovávat
-        i v USA (kapitola 8). Za ně odpovídá trenér jako samostatný správce.
-        Jak dlouho je Anthropic uchovává a zda je smí použít ke zlepšování
-        svých modelů, určuje tarif a nastavení trenérova účtu Claude
-        a podmínky Anthropic, ne Melveo.</li>
+      <li>Údaje, které si asistent přes konektor přečte, opouštějí Melveo
+        a ukládají se v účtu trenéra u poskytovatele asistenta, který je
+        může zpracovávat i v USA (kapitola 8). Za ně odpovídá trenér jako
+        samostatný správce. Jak dlouho je poskytovatel uchovává a zda je smí
+        použít ke zlepšování svých modelů, určuje tarif a nastavení
+        trenérova účtu a podmínky poskytovatele, ne Melveo.</li>
       <li>Melveo tyto kopie nevidí, nesmaže je ani je nezahrne do exportu
         dat. Vypnutí sdílení, odvolání souhlasu rodiče nebo smazání účtu
         v Melveu zastaví další předávání. Po vypnutí sdílení, odvolání
         souhlasu, odchodu hráčky z týmu nebo smazání jejího účtu upozorníme
         trenéry, kterým konektor její údaje předal, aby je ze svého AI
-        nástroje smazali. O smazání toho, co už je v Claude, můžete trenéra
+        nástroje smazali. O smazání toho, co už je v jeho asistentovi, můžete trenéra
         požádat i sami.</li>
       <li>Každé použití konektoru, i pouhé čtení, zaznamenáváme (kdo, kdy,
         jaký nástroj a objekt, výsledek) kvůli bezpečnosti a dohledatelnosti
-        a záznamy uchováváme 12 měsíců. Obsah konverzace trenéra s Claude
+        a záznamy uchováváme 12 měsíců. Obsah konverzace trenéra s asistentem
         nevidíme.</li>
     </ul>
 
@@ -307,12 +309,12 @@ import PageHeader from '../../components/PageHeader.astro';
             písm. a)</td>
         </tr>
         <tr>
-          <td>Konektor pro Claude: čtení a změny týmu, kalendáře, plánů
+          <td>Konektor pro AI asistenty: čtení a změny týmu, kalendáře, plánů
             a přidělení na pokyn trenéra</td>
           <td>Plnění smlouvy s trenérem, odst. 1 písm. b)</td>
         </tr>
         <tr>
-          <td>Konektor pro Claude: údaje hráčky v AI nástroji trenéra (jméno,
+          <td>Konektor pro AI asistenty: údaje hráčky v AI asistentovi trenéra (jméno,
             přezdívka, post, číslo dresu, přidělení, dávky bez poznámky,
             sestavy a výsledky zápasů; nikdy zdravotní údaje)</td>
           <td>Hráčka od 15 let: oprávněný zájem klubu a trenéra připravovat
@@ -383,8 +385,9 @@ import PageHeader from '../../components/PageHeader.astro';
         nastavení</li>
       <li>Analytická a marketingová data: dle nastavení daného nástroje
         (Google Analytics: 14 měsíců, Meta Pixel: typicky 90 dní)</li>
-      <li>Konektor pro Claude: připojení do odpojení, nejdéle 90 dní; záznamy
-        o použití konektoru 12 měsíců. Kopie v účtu Claude trenéra jsou mimo
+      <li>Konektor pro AI asistenty: připojení do odpojení, nejdéle 90 dní;
+        záznamy o použití konektoru 12 měsíců. Kopie v účtu trenéra
+        u poskytovatele asistenta jsou mimo
         dosah Melvea (kapitola 3.9).</li>
     </ul>
 
@@ -468,13 +471,14 @@ import PageHeader from '../../components/PageHeader.astro';
       </tbody>
     </table>
     <p>
-      <strong>AI nástroj trenéra (konektor pro Claude).</strong> Když trenér
-      připojí konektor (kapitola 3.9), předáváme na jeho pokyn údaje týmu do
-      jeho účtu Claude u Anthropic. Tady Anthropic nejedná jako náš
-      zpracovatel a řádky Anthropic v tabulce výše se na tuto cestu
-      nevztahují. Příjemcem je trenér jako samostatný správce; vztah
-      s Anthropic má podle podmínek svého účtu Claude. Melveo neurčuje, jak
-      trenér nebo Anthropic s předanými údaji dál nakládá.
+      <strong>AI asistent trenéra (konektor).</strong> Když trenér připojí
+      konektor (kapitola 3.9), předáváme na jeho pokyn údaje týmu do jeho
+      účtu u poskytovatele asistenta (Anthropic, OpenAI, xAI nebo
+      Perplexity AI). Tady poskytovatel nejedná jako náš zpracovatel
+      a řádky Anthropic v tabulce výše se na tuto cestu nevztahují.
+      Příjemcem je trenér jako samostatný správce; vztah s poskytovatelem
+      má podle podmínek svého účtu. Melveo neurčuje, jak trenér nebo
+      poskytovatel s předanými údaji dál nakládá.
     </p>
 
     <h2>8. Předávání mimo EU/EHP</h2>
@@ -488,14 +492,17 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>nebo standardními smluvními doložkami (SCCs) podle čl. 46 GDPR</li>
     </ul>
     <p>
-      U konektoru pro Claude (kapitola 3.9) předáváme údaje, které si trenér
-      vyžádá, na jeho pokyn do jeho účtu Claude. Pro trenéry v EHP je
-      poskytovatelem Claude Anthropic Ireland, Limited, který údaje může
-      zpracovávat i u společnosti Anthropic, PBC v USA. Anthropic není
-      zapsaný v Data Privacy Framework a pro předání mimo EHP se opírá
-      o rozhodnutí o odpovídající ochraně a standardní smluvní doložky podle
-      čl. 46 GDPR. Předání tak nestojí na souhlasu hráčky ani trenéra. Co se
-      s údaji v USA děje dál, určují podmínky trenérova účtu Claude.
+      U konektoru pro AI asistenty (kapitola 3.9) předáváme údaje, které si
+      trenér vyžádá, na jeho pokyn do jeho účtu u poskytovatele asistenta.
+      Pro trenéry v EHP je poskytovatelem Claude Anthropic Ireland, Limited,
+      který údaje může zpracovávat i u společnosti Anthropic, PBC v USA.
+      Anthropic není zapsaný v Data Privacy Framework a pro předání mimo EHP
+      se opírá o rozhodnutí o odpovídající ochraně a standardní smluvní
+      doložky podle čl. 46 GDPR. OpenAI, xAI a Perplexity AI zpracovávají
+      údaje i v USA; jakou zárukou podle kapitoly V GDPR předání kryjí,
+      uvádějí jejich podmínky. Předání tak nestojí na souhlasu hráčky ani
+      trenéra. Co se s údaji v USA děje dál, určují podmínky trenérova účtu
+      u poskytovatele.
     </p>
     <p>
       U každého nového zpracovatele posuzujeme, zda je pro službu skutečně
@@ -518,14 +525,14 @@ import PageHeader from '../../components/PageHeader.astro';
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>.</li>
       <li><strong>Na přenositelnost údajů</strong> — JSON export poskytuje
         strojově čitelný formát.</li>
-      <li><strong>U konektoru pro Claude</strong> (kapitola 3.9) se práva na
-        přístup, výmaz a export vůči Melveu týkají údajů v Melveu. Kopie,
-        které si trenér přenesl do svého účtu Claude, Melveo nevidí ani
+      <li><strong>U konektoru pro AI asistenty</strong> (kapitola 3.9) se
+        práva na přístup, výmaz a export vůči Melveu týkají údajů v Melveu.
+        Kopie, které si trenér přenesl do svého AI asistenta, Melveo nevidí ani
         nesmaže; tato práva tam uplatníte u trenéra.</li>
       <li><strong>Vznést námitku</strong> proti zpracování na základě
         oprávněného zájmu (čl. 21), e-mailem na
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>. Sdílení
-        s AI nástroji trenéra (kapitola 3.9) vypnete sami v Účtu
+        s AI asistenty trenéra (kapitola 3.9) vypnete sami v Účtu
         u týmu; platí hned.</li>
       <li><strong>Odvolat souhlas</strong> kdykoliv, bez vlivu na zákonnost
         zpracování provedeného před odvoláním. Produktovou analytiku aplikace
