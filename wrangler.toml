@@ -29,6 +29,10 @@ routes = [
   { pattern = "www.melveo.app", custom_domain = true },
 ]
 
+[vars]
+# Public SHA-256 fingerprint of the Google Play App Signing certificate.
+MELVEO_ANDROID_APP_SIGNING_SHA256 = "7D:94:37:F6:E1:28:30:D4:35:C8:50:BE:F7:99:4E:33:38:F9:F3:F1:27:F1:7F:2F:06:45:8E:D7:35:76:6C:99"
+
 # Static asset serving — the Astro build output goes here. Workers
 # Static Assets respects /public/_headers and /public/_redirects
 # (which Astro copies to dist/), so cache + security headers + the
