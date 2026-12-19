@@ -47,7 +47,7 @@ export const ui = {
     'footer.privacy': 'Ochrana soukromí',
 
     'accountDeletion.title': 'Smazání účtu Melveo',
-    'accountDeletion.intro': 'Účet a související osobní údaje můžete nechat smazat také přes web. Ve formuláři se přihlaste ke svému účtu Melveo a potvrďte žádost.',
+    'accountDeletion.intro': 'V Melveu pro Android otevřete Účet, potom Přihlášení a bezpečnost a zvolte Smazat účet. Účet a související osobní údaje můžete nechat smazat také přes web. Ve formuláři se přihlaste ke svému účtu Melveo a potvrďte žádost.',
     'accountDeletion.form': 'Otevřít formulář pro smazání účtu',
     'accountDeletion.support': 'Pokud se nemůžete přihlásit nebo dokončit ověření, požádejte o smazání e-mailem. Do zprávy uveďte e-mail připojený k účtu Melveo.',
     'accountDeletion.supportLink': 'Požádat o smazání e-mailem',
@@ -1050,7 +1050,7 @@ export const ui = {
     'footer.privacy': 'Privacy',
 
     'accountDeletion.title': 'Delete your Melveo account',
-    'accountDeletion.intro': 'You can request deletion of your account and associated personal data on the web. Open the form, sign in to your Melveo account, and confirm the request.',
+    'accountDeletion.intro': 'In Melveo for Android, open Account, then Sign-in and security, and choose Delete account. You can also request deletion of your account and associated personal data on the web. Open the form, sign in to your Melveo account, and confirm the request.',
     'accountDeletion.form': 'Open the account deletion form',
     'accountDeletion.support': 'If you cannot sign in or complete verification, request deletion by email. Include the email address linked to your Melveo account.',
     'accountDeletion.supportLink': 'Request deletion by email',
