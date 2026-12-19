@@ -197,11 +197,13 @@ import PageHeader from '../../components/PageHeader.astro';
       website needs them to operate safely and consistently.
     </p>
 
-    <h3>3.9. Connector for the coach's AI tools (Claude)</h3>
+    <h3>3.9. Connector for the coach's AI assistants</h3>
     <p>
-      A coach can connect their own Claude account from Anthropic (for users
-      in the EEA the provider is Anthropic Ireland, Limited) to Melveo.
-      Claude then reads and changes, on the coach's behalf, what the coach
+      A coach can connect their own account in the AI assistant they use to
+      Melveo. We support Claude from Anthropic (for users in the EEA the
+      provider is Anthropic Ireland, Limited), ChatGPT from OpenAI, Grok from
+      xAI and Perplexity from Perplexity AI. The assistant then reads and
+      changes, on the coach's behalf, what the coach
       may read and change in the app: teams, calendar, training plans,
       library, season, matches and lineups, and training assignments to
       players. The coach uses AI this way to create drills and training
@@ -209,8 +211,8 @@ import PageHeader from '../../components/PageHeader.astro';
     </p>
     <ul>
       <li>The coach turns the connector on by signing in to their Melveo
-        account and can disconnect it at any time in Claude or in the Melveo
-        app (Account, Connected apps). Players and parents do not turn it
+        account and can disconnect it at any time in their assistant or in the
+        Melveo app (Account, Integrations). Players and parents do not turn it
         on.</li>
       <li>About a player, the connector shares only what the coach needs for
         this work: name and nickname, position and shirt number, which
@@ -233,13 +235,13 @@ import PageHeader from '../../components/PageHeader.astro';
         (Section 10), which the parent can withdraw at any time.</li>
       <li>When sharing is off, the connector returns only a technical
         identifier for the player, no name and no other data.</li>
-      <li>Data Claude reads through the connector leave Melveo and are stored
-        in the coach's account with Anthropic, which may also process them in
-        the USA (Section 8). The coach is responsible for them as an
-        independent controller. How long Anthropic keeps them and whether it
-        may use them to improve its models depends on the plan and settings
-        of the coach's Claude account and on Anthropic's terms, not on
-        Melveo.</li>
+      <li>Data the assistant reads through the connector leave Melveo and are
+        stored in the coach's account with the assistant's provider, which
+        may also process them in the USA (Section 8). The coach is
+        responsible for them as an independent controller. How long the
+        provider keeps them and whether it may use them to improve its models
+        depends on the plan and settings of the coach's account and on the
+        provider's terms, not on Melveo.</li>
       <li>Melveo does not see these copies, cannot delete them and does not
         include them in the data export. Turning sharing off, withdrawing a
         parent's consent or deleting your Melveo account stops further
@@ -247,11 +249,11 @@ import PageHeader from '../../components/PageHeader.astro';
         leaves the team or deletes her account, we notify the coaches who
         received her data through the connector to delete them from their AI
         tool. You can also ask the coach yourself to delete data already in
-        Claude.</li>
+        their assistant.</li>
       <li>We log every use of the connector, reads included (who, when, which
         tool and object, result) for security and traceability, and keep
         these records for 12 months. We do not see the coach's conversation
-        with Claude.</li>
+        with the assistant.</li>
     </ul>
 
     <h2>4. Purpose of processing and legal basis (GDPR Art. 6)</h2>
@@ -305,12 +307,12 @@ import PageHeader from '../../components/PageHeader.astro';
             + Art. 9(2)(a)</td>
         </tr>
         <tr>
-          <td>Claude connector: reading and changing team, calendar, plans and
+          <td>AI assistant connector: reading and changing team, calendar, plans and
             assignments on the coach's instruction</td>
           <td>Performance of the contract with the coach, Art. 6(1)(b)</td>
         </tr>
         <tr>
-          <td>Claude connector: a player's data in the coach's AI tool (name,
+          <td>AI assistant connector: a player's data in the coach's AI assistant (name,
             nickname, position, shirt number, assignments, doses without the
             note, match lineups and results; never health data)</td>
           <td>Players aged 15 or over: legitimate interest of the club and the
@@ -385,9 +387,9 @@ import PageHeader from '../../components/PageHeader.astro';
         changes</li>
       <li>Analytics and marketing data: per the tool's settings (Google
         Analytics: 14 months, Meta Pixel: typically 90 days)</li>
-      <li>Claude connector: the connection until disconnected, at most 90
-        days; records of connector use 12 months. Copies in the coach's
-        Claude account are outside Melveo's reach (Section 3.9).</li>
+      <li>AI assistant connector: the connection until disconnected, at most
+        90 days; records of connector use 12 months. Copies in the coach's
+        account with the assistant's provider are outside Melveo's reach (Section 3.9).</li>
     </ul>
 
     <h2>7. Recipients and processors</h2>
@@ -464,14 +466,15 @@ import PageHeader from '../../components/PageHeader.astro';
       </tbody>
     </table>
     <p>
-      <strong>The coach's AI tool (Claude connector).</strong> When a coach
+      <strong>The coach's AI assistant (connector).</strong> When a coach
       connects the connector (Section 3.9), we share team data with their
-      Claude account at Anthropic on their instruction. In this case
-      Anthropic does not act as our processor, and the Anthropic rows in the
-      table above do not cover this path. The recipient is the coach as an
-      independent controller, who has their own relationship with Anthropic
-      under the terms of their Claude account. Melveo does not decide how the
-      coach or Anthropic further handle the shared data.
+      account at the assistant's provider (Anthropic, OpenAI, xAI or
+      Perplexity AI) on their instruction. In this case the provider does
+      not act as our processor, and the Anthropic rows in the table above do
+      not cover this path. The recipient is the coach as an independent
+      controller, who has their own relationship with the provider under the
+      terms of their account. Melveo does not decide how the coach or the
+      provider further handle the shared data.
     </p>
 
     <h2>8. International transfers</h2>
@@ -484,16 +487,18 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>or Standard Contractual Clauses (SCCs) under GDPR Art. 46</li>
     </ul>
     <p>
-      With the Claude connector (Section 3.9), we share the data a coach
-      requests, on the coach's instruction, with the coach's Claude account.
-      For coaches in the EEA, Claude is provided by Anthropic Ireland,
-      Limited, which may also process the data at Anthropic, PBC in the USA.
-      Anthropic is not listed in the Data Privacy Framework and relies on
+      With the AI assistant connector (Section 3.9), we share the data a
+      coach requests, on the coach's instruction, with the coach's account at
+      the assistant's provider. For coaches in the EEA, Claude is provided
+      by Anthropic Ireland, Limited, which may also process the data at
+      Anthropic, PBC in the USA. Anthropic is not listed in the Data Privacy Framework and relies on
       adequacy decisions and Standard Contractual Clauses under GDPR Art. 46
-      for transfers outside the EEA. The transfer therefore does not rely on
-      the consent of the player or the coach. What happens to the data in
-      the USA afterwards is governed by the terms of the coach's Claude
-      account.
+      for transfers outside the EEA. OpenAI, xAI and Perplexity AI also
+      process the data in the USA; their terms state which safeguard under
+      Chapter V GDPR covers the transfer. The transfer therefore does not
+      rely on the consent of the player or the coach. What happens to the
+      data in the USA afterwards is governed by the terms of the coach's
+      account with the provider.
     </p>
     <p>
       For every new processor, we assess whether it is genuinely necessary
@@ -516,14 +521,14 @@ import PageHeader from '../../components/PageHeader.astro';
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>.</li>
       <li><strong>To data portability</strong> — JSON export provides a
         machine-readable format.</li>
-      <li><strong>For the Claude connector</strong> (Section 3.9), the rights
-        of access, erasure and export towards Melveo cover data held in
-        Melveo. Melveo cannot see or delete copies the coach moved into their
-        Claude account; exercise those rights with the coach.</li>
+      <li><strong>For the AI assistant connector</strong> (Section 3.9), the
+        rights of access, erasure and export towards Melveo cover data held
+        in Melveo. Melveo cannot see or delete copies the coach moved into
+        their AI assistant; exercise those rights with the coach.</li>
       <li><strong>To object</strong> to processing based on legitimate
         interest (Art. 21), by email to
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>. You can turn
-        off sharing with the coach's AI tools (Section 3.9) yourself in
+        off sharing with the coach's AI assistants (Section 3.9) yourself in
         Account, under the team; it applies immediately.</li>
       <li><strong>To withdraw consent</strong> at any time, without affecting
         the lawfulness of processing before withdrawal. In-app product
