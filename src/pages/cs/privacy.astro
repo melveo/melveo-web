@@ -48,6 +48,7 @@ const t = useTranslations('cs');
       <p>{t('accountDeletion.support')}</p>
       <p><a href={`mailto:hello@melveo.app?subject=${encodeURIComponent(t('accountDeletion.subject'))}`}>{t('accountDeletion.supportLink')}</a></p>
       <p>{t('accountDeletion.subscription')}</p>
+      <p>{t('accountDeletion.healthConnect')}</p>
       <p><a href="#data-retention">{t('accountDeletion.retention')}</a></p>
     </section>
 
@@ -123,16 +124,8 @@ const t = useTranslations('cs');
         zpřístupní aplikaci. Aplikace tato data pouze čte. Spánek se zadává
         ručně v check-inu; z Apple Health jej tato verze neimportuje.</li>
       <li>Polar (volitelné): ranní měření HRV a tepová frekvence během aktivity</li>
-      <li>Health Connect na Androidu umožňuje podle jednotlivých povolených
-        oprávnění načíst dokončené aktivity, vzdálenost, aktivní energii,
-        klidový tep, HRV, údaje o spánku pro výpočet nočního HRV a hmotnost.
-        Noční HRV lze číst na pozadí, pokud tuto možnost zapnete a samostatně
-        povolíte. Přístup můžete změnit v nastavení Health Connect.</li>
-      <li>Hodinky Wear OS mohou při spuštěném tréninku zaznamenávat průběh
-        aktivity a povolený tep. U vybraných venkovních aktivit mohou po
-        povolení polohy zaznamenat trasu. Záznam lze synchronizovat se
-        spárovaným telefonem a aktivitu nebo trasu na vyžádání exportovat
-        do Health Connect.</li>
+      <li>{t('privacy.androidHealthConnect')}</li>
+      <li>{t('privacy.wearOs')}</li>
     </ul>
 
     <h3>3.4. Uživatelský obsah a média</h3>
