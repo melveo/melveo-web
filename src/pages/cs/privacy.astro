@@ -31,7 +31,7 @@ const t = useTranslations('cs');
 >
   <PageHeader lang="cs" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Účinnost · 2026-12-19</p>
+    <p class="legal-eyebrow">Účinnost · 2026-12-21</p>
     <h1 class="legal-h1">Ochrana osobních údajů</h1>
     <p class="legal-lead">
       Tento dokument popisuje, jaké osobní údaje shromažďujeme prostřednictvím
@@ -237,11 +237,20 @@ const t = useTranslations('cs');
         Integrace). Hráčka ani rodič ho nezapínají.</li>
       <li>O hráčce jde přes konektor jen to, co trenér k této práci potřebuje:
         jméno a přezdívka, post a číslo dresu, jaké tréninky má přidělené
-        a kdy, jejich dávky bez poznámky trenéra a sestavy a výsledky
-        zápasů. Nikdy, ani se souhlasem rodiče, nejdou zdravotní údaje (tep,
-        HRV, ranní pocit, bolest, zranění), RPE, plnění a vynechání
-        tréninků a jejich důvody, důvody omluv, poznámky k událostem ani
-        poznámka trenéra v dávce.</li>
+        a kdy, stav jejich plnění (splněno, vynecháno, omluveno, dohnáno
+        a kdy), jejich dávky bez poznámky trenéra a sestavy a výsledky
+        zápasů.</li>
+      <li><strong>Stav zraněná:</strong> ze zdravotních údajů jde přes
+        konektor jen to, že byla hráčka u tréninku zraněná, bez popisu
+        zranění. Jde jen se souhlasem: u hráčky do 15 let se souhlasem
+        rodiče, u hráčky od 15 let jen s jejím výslovným souhlasem, který
+        dává v aplikaci nebo na webu v Účtu u týmu (čl. 9 odst. 2 písm. a)
+        GDPR). Souhlas lze kdykoli odvolat a platí jen souhlasy udělené od
+        21. 12. 2026. Bez souhlasu konektor místo stavu zraněná vrátí jen
+        údaj, že stav není sdílen. Nikdy, ani se souhlasem, nejdou jiné
+        zdravotní údaje (tep, HRV, ranní pocit, bolest, popis zranění), RPE,
+        důvody vynechání a omluv, poznámky k událostem ani poznámka trenéra
+        v dávce.</li>
       <li><strong>Hráčka od 15 let:</strong> sdílení je zapnuté od vstupu do
         týmu, na základě oprávněného zájmu klubu a trenéra připravovat
         tréninky a zápasy (kapitola 4). Hráčka ho může kdykoli vypnout
@@ -333,12 +342,20 @@ const t = useTranslations('cs');
         </tr>
         <tr>
           <td>Konektor pro AI asistenty: údaje hráčky v AI asistentovi trenéra (jméno,
-            přezdívka, post, číslo dresu, přidělení, dávky bez poznámky,
-            sestavy a výsledky zápasů; nikdy zdravotní údaje)</td>
+            přezdívka, post, číslo dresu, přidělení a stav jejich plnění, dávky
+            bez poznámky, sestavy a výsledky zápasů; bez stavu zraněná)</td>
           <td>Hráčka od 15 let: oprávněný zájem klubu a trenéra připravovat
             tréninky, sezónu a zápasy, odst. 1 písm. f), s právem námitky
             (kapitola 3.9). Do 15 let a při neznámém věku: souhlas rodiče,
             odst. 1 písm. a)</td>
+        </tr>
+        <tr>
+          <td>Konektor pro AI asistenty: stav zraněná u tréninku (bez popisu
+            zranění) v AI asistentovi trenéra</td>
+          <td>Hráčka od 15 let: její výslovný souhlas, odst. 1 písm. a)
+            + čl. 9 odst. 2 písm. a). Do 15 let: výslovný souhlas rodiče,
+            odst. 1 písm. a) + čl. 9 odst. 2 písm. a). Souhlas lze kdykoli
+            odvolat (kapitola 3.9).</td>
         </tr>
       </tbody>
     </table>

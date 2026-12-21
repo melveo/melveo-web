@@ -20,7 +20,7 @@ const t = useTranslations('en');
 >
   <PageHeader lang="en" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Effective · 2026-12-19</p>
+    <p class="legal-eyebrow">Effective · 2026-12-21</p>
     <h1 class="legal-h1">Privacy Policy</h1>
     <p class="legal-lead">
       This document describes which personal data we collect through the
@@ -234,11 +234,21 @@ const t = useTranslations('en');
         on.</li>
       <li>About a player, the connector shares only what the coach needs for
         this work: name and nickname, position and shirt number, which
-        training is assigned and when, its doses without the coach's note,
-        and match lineups and results. Never, not even with a parent's
-        consent: health data (heart rate, HRV, morning check-in, pain,
-        injuries), RPE, completion and skipping of training and the reasons,
-        reasons for absence, event notes or the coach's note in a dose.</li>
+        training is assigned and when, its completion status (done, missed,
+        excused, made up and when), its doses without the coach's note, and
+        match lineups and results.</li>
+      <li><strong>Injured status:</strong> of health data, the connector
+        shares only that the player was injured for a training, without what
+        the injury is. It is shared only with consent: for players under 15
+        with a parent's consent, for players aged 15 or over only with their
+        own explicit consent, given in the app or on the website in Account,
+        under the team (GDPR Art. 9(2)(a)). Consent can be withdrawn at any
+        time, and only consents given from 21 December 2026 count. Without
+        consent, the connector returns only that the status is not shared
+        instead of the injured status. Never, not even with consent: other
+        health data (heart rate, HRV, morning check-in, pain, what the injury
+        is), RPE, reasons for missed training or absence, event notes or the
+        coach's note in a dose.</li>
       <li><strong>Players aged 15 or over:</strong> sharing is on from the
         moment they join a team, based on the legitimate interest of the club
         and the coach in preparing training and matches (Section 4). The
@@ -331,12 +341,21 @@ const t = useTranslations('en');
         </tr>
         <tr>
           <td>AI assistant connector: a player's data in the coach's AI assistant (name,
-            nickname, position, shirt number, assignments, doses without the
-            note, match lineups and results; never health data)</td>
+            nickname, position, shirt number, assignments and their completion
+            status, doses without the note, match lineups and results; without
+            the injured status)</td>
           <td>Players aged 15 or over: legitimate interest of the club and the
             coach in preparing training, the season and matches, Art. 6(1)(f),
             with the right to object (Section 3.9). Under 15 and of unknown
             age: the parent's consent, Art. 6(1)(a)</td>
+        </tr>
+        <tr>
+          <td>AI assistant connector: injured status for a training (without
+            what the injury is) in the coach's AI assistant</td>
+          <td>Players aged 15 or over: their explicit consent, Art. 6(1)(a)
+            + Art. 9(2)(a). Under 15: the parent's explicit consent,
+            Art. 6(1)(a) + Art. 9(2)(a). Consent can be withdrawn at any time
+            (Section 3.9).</td>
         </tr>
       </tbody>
     </table>
