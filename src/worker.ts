@@ -26,12 +26,13 @@ interface Env {
   ASSETS: { fetch: (req: Request) => Promise<Response> };
 }
 
-function androidAssetLinks(request: Request, rawFingerprint?: string): Response {
+function androidAssetLinks(request: Request, rawFingerprints?: string): Response {
   if (request.method !== 'GET' && request.method !== 'HEAD') {
     return new Response(null, { status: 405, headers: { Allow: 'GET, HEAD' } });
   }
-  const fingerprint = rawFingerprint?.trim().toUpperCase() ?? '';
-  const configured = /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(fingerprint);
+  const fingerprints = rawFingerprints?.split(',').map(value => value.trim().toUpperCase()) ?? [];
+  const configured = fingerprints.length > 0 &&
+    fingerprints.every(fingerprint => /^(?:[0-9A-F]{2}:){31}[0-9A-F]{2}$/.test(fingerprint));
   const relations = ['delegate_permission/common.handle_all_urls'];
   if (new URL(request.url).hostname === 'melveo.app') {
     relations.push('delegate_permission/common.get_login_creds');
@@ -41,7 +42,7 @@ function androidAssetLinks(request: Request, rawFingerprint?: string): Response 
     target: {
       namespace: 'android_app',
       package_name: 'app.melveo.android',
-      sha256_cert_fingerprints: [fingerprint],
+      sha256_cert_fingerprints: [...new Set(fingerprints)],
     },
   }] : [];
   return new Response(request.method === 'HEAD' ? null : JSON.stringify(links), {
