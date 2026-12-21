@@ -25,7 +25,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="cs" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Účinnost · 2026-11-09</p>
+    <p class="legal-eyebrow">Účinnost · 2026-12-19</p>
     <h1 class="legal-h1">Smluvní podmínky</h1>
     <p class="legal-lead">
       Tyto smluvní podmínky (dále jen Podmínky) upravují vztah mezi
@@ -34,9 +34,9 @@ import PageHeader from '../../components/PageHeader.astro';
       zákoníku, a navazujících právních předpisů.
     </p>
     <p>
-      Placené tarify se zpřístupní až po zahájení prodeje v příslušném
-      kanálu. Do té doby lze Melveo používat v dostupném bezplatném režimu.
-      Dříve individuálně sjednané piloty se řídí příslušnou dohodou.
+      Placené tarify se prodávají na webu app.melveo.app a v aplikaci pro
+      iPhone a iPad přes App Store. Bez předplatného lze Melveo používat
+      v bezplatných tarifech. Dříve individuálně sjednané piloty se řídí příslušnou dohodou.
     </p>
 
     <hr />
@@ -107,6 +107,15 @@ import PageHeader from '../../components/PageHeader.astro';
       Co který tarif obsahuje, popisuje aktuální nabídka na webu a v aplikaci.
       Předplatné nemění roli ani to, co uživatel vidí z údajů jiných lidí.
     </p>
+    <p>
+      <strong>Konektor pro AI asistenty.</strong> Trenér může připojit svůj
+      účet v AI asistentovi (čl. 14) ve kterémkoli trenérském tarifu. Přes
+      asistenta udělá jen
+      to, co mu jeho tarif dovoluje v aplikaci, se stejnými limity. Co tarif
+      nedovoluje, odmítne konektor stejně jako aplikace. Konektor smí použít
+      jen trenér týmu. Údaje hráček vrací konektor jen v rozsahu podle
+      <a href="/cs/privacy/">Ochrany osobních údajů</a>, kapitola 3.9.
+    </p>
 
     <h2>6. Kde se platí</h2>
     <ul>
@@ -138,8 +147,7 @@ import PageHeader from '../../components/PageHeader.astro';
       U placených tarifů můžeme nabídnout 7 dní zdarma. Na webu je zkouška
       nejvýš jedna na osobu v každé rodině tarifů. Nárok na úvodní nabídku
       v App Store ověřuje Apple podle pravidel dané skupiny předplatných.
-      Samostatně ji může zahájit uživatel od 15 let. Rodič může zahájit
-      zkušební dobu pro své dítě mladší 15 let se svou kartou. Ve zkušební době Gameplanu jde nahrát
+      Samostatně ji může zahájit uživatel od 15 let. Ve zkušební době Gameplanu jde nahrát
       nejvýš 5 GB videa a vytvořit AI komentář ke 2 zápasům.
     </p>
     <ul>
@@ -169,8 +177,7 @@ import PageHeader from '../../components/PageHeader.astro';
       nevracíme, s výjimkou odstoupení podle čl. 16.2, ukončení podle
       čl. 15 a případů, kdy to vyžaduje zákon. Při smazání účtu předplatné
       z webu zrušíme ihned, bez automatického vrácení peněz za nevyčerpané
-      dny; práva podle čl. 16 tím nejsou dotčena. Pokud si rodič-plátce smaže
-      vlastní účet, dítěti doběhne zaplacené období a další platby se neúčtují.
+      dny; práva podle čl. 16 tím nejsou dotčena.
     </p>
     <h3>8.2. Předplatné z App Store</h3>
     <p>
@@ -207,18 +214,13 @@ import PageHeader from '../../components/PageHeader.astro';
     </p>
     <p>
       <strong>Předplatné od 15 let.</strong> Od 15 let si uživatel může
-      předplatné i zkušební dobu pořídit sám. Pro dítě mladší 15 let kupuje
-      předplatné nebo zahajuje zkušební dobu rodič od 18 let.
+      předplatné i zkušební dobu pořídit sám. Dítě mladší 15 let používá
+      tarify zdarma; předplatné ani zkušební dobu pro něj na webu koupit
+      nejde, ani z účtu rodiče.
     </p>
     <ul>
-      <li><strong>Na webu</strong> při platbě samostatným zaškrtnutím
-        prohlašujete: Je mi alespoň 15 let, nebo platím jako zletilý zákonný zástupce dítěte mladšího 15 let.
-        Pro dítě může rodič koupit předplatné jen ze svého účtu a jen tehdy,
-        když je k dítěti v Melveu připojený aktivní rodičovskou vazbou.</li>
-      <li><strong>Nákup rodiče pro dítě</strong> je smlouva ve prospěch
-        třetího (§ 1767 občanského zákoníku). Smluvní stranou a plátcem je
-        jen rodič. Dítě je oprávněné přijmout plnění, tedy používat placený
-        tarif. Zrušení, odstoupení i reklamace jsou věcí rodiče.</li>
+      <li><strong>Na webu</strong> nákup povolí server jen uživateli, kterému
+        je podle data narození v Melveu alespoň 15 let.</li>
       <li><strong>V App Store</strong> uzavírá kupní smlouvu uživatel s Applem
         podle pravidel Applu. Nákupy dětí v Rodinném sdílení, včetně funkce
         Žádat o koupi, řídí Apple podle svých pravidel.</li>
@@ -231,7 +233,7 @@ import PageHeader from '../../components/PageHeader.astro';
       <strong>Děti ke koupi nevybízíme.</strong> Dítě mladší 15 let u placené
       funkce vidí jen věcný popis bez ceny a bez tlačítka nákupu. Nabídky
       nikomu samy nevyskakují, nemají odpočty ani výzvy typu kup si hned.
-      Odvolání souhlasu ani ukončení vazby rodiče samo předplatné nezruší.
+      Odvolání souhlasu rodiče samo předplatné nezruší.
     </p>
 
     <h2>10. Práva a povinnosti uživatele</h2>
@@ -250,6 +252,28 @@ import PageHeader from '../../components/PageHeader.astro';
         hello@melveo.app</li>
       <li>Nahrávat zápasové video jen s potřebnými právy a souhlasy, u
         nezletilých se souhlasem rodičů</li>
+    </ul>
+    <p>
+      Trenér, který připojí konektor pro AI asistenta nebo jiný AI nástroj
+      (čl. 14), se navíc zavazuje a při připojení to výslovně potvrzuje:
+    </p>
+    <ul>
+      <li>Používat konektor a údaje z něj jen pro vedení svého týmu, ne pro
+        jiné účely, a nepředávat je dál třetím osobám</li>
+      <li>Za údaje hráček, které si přes konektor přenese do svého AI
+        nástroje, odpovídat jako samostatný správce osobních údajů, chránit
+        přístup ke svému účtu v AI nástroji a nastavit ho tak, aby údaje
+        hráček nesloužily ke zlepšování modelů, pokud to nástroj
+        umožňuje</li>
+      <li>Smazat údaje hráčky ze svého AI nástroje bez zbytečného odkladu,
+        když o to hráčka nebo její rodič požádá, když hráčka vypne sdílení
+        s AI nástroji, když rodič odvolá souhlas nebo když hráčka opustí tým.
+        O vypnutí sdílení, odvolání souhlasu a o odchodu hráčky z týmu Melveo
+        trenéra upozorní
+        v aplikaci</li>
+      <li>Před potvrzením kontrolovat, co AI nástroj v Melveu vytvoří,
+        změní, zruší nebo smaže, a nést za tyto změny stejnou odpovědnost,
+        jako by je udělal sám v aplikaci</li>
     </ul>
     <p>
       Uživatel může kdykoli ukončit používání smazáním účtu v sekci Účet.
@@ -310,6 +334,22 @@ import PageHeader from '../../components/PageHeader.astro';
       infrastrukturu. Používání těchto služeb se může řídit také jejich
       vlastními podmínkami a zásadami ochrany osobních údajů.
     </p>
+    <p>
+      <strong>Konektory k AI nástrojům.</strong> Trenér může k Melveu
+      připojit svůj účet v AI nástroji: Claude od společnosti Anthropic
+      (v EHP Anthropic Ireland, Limited), ChatGPT od společnosti OpenAI,
+      Grok od společnosti xAI nebo Perplexity od společnosti Perplexity AI.
+      Smlouvu o tomto nástroji uzavírá trenér s jeho
+      poskytovatelem a řídí se jeho podmínkami. Melveo není stranou této
+      smlouvy, neodpovídá za odpovědi ani návrhy AI nástroje a neodpovídá
+      za to, jak poskytovatel nakládá s údaji v trenérově účtu. Za změny
+      v Melveu provedené přes konektor odpovídá trenér (čl. 10). Konektor
+      můžeme omezit nebo vypnout pro všechny nebo pro jednotlivý účet, pokud
+      je to potřebné pro bezpečnost, ochranu hráček, právní soulad nebo při
+      porušení Podmínek. Trenér konektor kdykoli odpojí ve svém AI nástroji
+      nebo v aplikaci Melveo v sekci Účet, Integrace. Připojení
+      jinak vyprší nejpozději po 90 dnech.
+    </p>
 
     <h2>15. Reklamace a ukončení</h2>
     <p>
@@ -347,15 +387,11 @@ import PageHeader from '../../components/PageHeader.astro';
     <ul>
       <li>Za dny zkušební doby se neplatí. Pokud odstoupíte ve zkušební době,
         nic neplatíte.</li>
-      <li>Pokud odstoupíte po první platbě a při objednávce jste výslovně
-        požádali o zahájení plnění ve lhůtě pro odstoupení, vrátíme platbu
-        sníženou o poměrnou část za placené dny, kdy služba běžela (§ 1834
-        občanského zákoníku). Bez takové žádosti vrátíme celou platbu.</li>
-      <li>O zahájení plnění žádáte při objednávce samostatným zaškrtnutím:
-        Žádám, abyste mi předplatné zpřístupnili hned, ještě ve lhůtě pro
-        odstoupení. Beru na vědomí, že když od smlouvy odstoupím do 14 dnů,
-        zaplatím poměrnou část za placené dny, kdy jsem předplatné využíval.
-        Za dny zkušební doby neplatím.</li>
+      <li>Pokud odstoupíte po první platbě, ještě ve lhůtě 14 dnů, vrátíme
+        celou platbu. Předplatné se při objednávce zpřístupní hned, ale
+        o zahájení plnění ve lhůtě pro odstoupení vás nežádáme, proto za
+        dny, kdy služba běžela, nic neplatíte (§ 1834 občanského
+        zákoníku).</li>
     </ul>
     <p>
       <strong>Nákup v App Store</strong> uzavíráte s Applem. Odstoupení

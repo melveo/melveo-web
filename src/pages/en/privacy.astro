@@ -17,7 +17,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="en" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Effective · 2026-11-09</p>
+    <p class="legal-eyebrow">Effective · 2026-12-21</p>
     <h1 class="legal-h1">Privacy Policy</h1>
     <p class="legal-lead">
       This document describes which personal data we collect through the
@@ -56,8 +56,8 @@ import PageHeader from '../../components/PageHeader.astro';
         player, alone or as a team member.</li>
       <li><strong>Coach</strong> — natural person using the app as a coach
         or staff member who runs a team.</li>
-      <li><strong>Parent</strong> — legal guardian linked to a child under
-        15 (Section 10).</li>
+      <li><strong>Parent</strong> — legal guardian of a child under 15 who
+        gives consent through a link sent by email (Section 10).</li>
       <li><strong>Wellness check-in</strong> — daily self-rating
         (energy, sleep, soreness, mood, motivation) on a 1–5 scale.</li>
     </ul>
@@ -157,16 +157,15 @@ import PageHeader from '../../components/PageHeader.astro';
 
     <h3>3.7. Subscription and payment data</h3>
     <p>
-      When subscriptions launch, Stripe will process website purchases and
-      Apple will process App Store purchases. Public sales are in preparation.
+      Subscriptions are sold on the website app.melveo.app, where Stripe
+      processes the payment, and in the iPhone and iPad app through the App
+      Store, where Apple processes the payment.
     </p>
     <ul>
       <li><strong>Website purchases:</strong> plan, status, period, price and
-        invoices, Stripe customer and subscription IDs, who pays and who
-        receives the subscription (for a parent buying for a child, the parent
-        and the child) and the payer's confirmation of being at least 15 or
-        paying as the adult legal guardian of a child under 15, and the request to start performance within
-        the withdrawal period. Card data are seen only by Stripe, not by
+        invoices, Stripe customer and subscription IDs, and the billing name,
+        address and, where given, VAT ID or company registration number that
+        you enter at checkout. Card data are seen only by Stripe, not by
         us.</li>
       <li><strong>In-app purchases:</strong> payment is processed by
         <strong>Apple as an independent controller</strong> under its own
@@ -197,6 +196,75 @@ import PageHeader from '../../components/PageHeader.astro';
       the page footer. Necessary technologies cannot be disabled because the
       website needs them to operate safely and consistently.
     </p>
+
+    <h3>3.9. Connector for the coach's AI assistants</h3>
+    <p>
+      A coach can connect their own account in the AI assistant they use to
+      Melveo. We support Claude from Anthropic (for users in the EEA the
+      provider is Anthropic Ireland, Limited), ChatGPT from OpenAI, Grok from
+      xAI and Perplexity from Perplexity AI. The assistant then reads and
+      changes, on the coach's behalf, what the coach
+      may read and change in the app: teams, calendar, training plans,
+      library, season, matches and lineups, and training assignments to
+      players. The coach uses AI this way to create drills and training
+      sessions and to plan the season and matches.
+    </p>
+    <ul>
+      <li>The coach turns the connector on by signing in to their Melveo
+        account and can disconnect it at any time in their assistant or in the
+        Melveo app (Account, Integrations). Players and parents do not turn it
+        on.</li>
+      <li>About a player, the connector shares only what the coach needs for
+        this work: name and nickname, position and shirt number, which
+        training is assigned and when, its completion status (done, missed,
+        excused, made up and when), its doses without the coach's note, and
+        match lineups and results.</li>
+      <li><strong>Injured status:</strong> of health data, the connector
+        shares only that the player was injured for a training, without what
+        the injury is. It is shared only with consent: for players under 15
+        with a parent's consent, for players aged 15 or over only with their
+        own explicit consent, given in the app or on the website in Account,
+        under the team (GDPR Art. 9(2)(a)). Consent can be withdrawn at any
+        time, and only consents given from 21 December 2026 count. Without
+        consent, the connector returns only that the status is not shared
+        instead of the injured status. Never, not even with consent: other
+        health data (heart rate, HRV, morning check-in, pain, what the injury
+        is), RPE, reasons for missed training or absence, event notes or the
+        coach's note in a dose.</li>
+      <li><strong>Players aged 15 or over:</strong> sharing is on from the
+        moment they join a team, based on the legitimate interest of the club
+        and the coach in preparing training and matches (Section 4). The
+        player can turn it off at any time in the app or on the website in
+        Account, under the team, or by email to
+        <a href="mailto:hello@melveo.app">hello@melveo.app</a>. This is an
+        objection under GDPR Art. 21; it applies immediately and does not
+        remove the player from the team. The coach still sees her data in the
+        app.</li>
+      <li><strong>Players under 15 or of unknown age:</strong> data are shared
+        only with a parent's consent, given through a link sent by email
+        (Section 10), which the parent can withdraw at any time.</li>
+      <li>When sharing is off, the connector returns only a technical
+        identifier for the player, no name and no other data.</li>
+      <li>Data the assistant reads through the connector leave Melveo and are
+        stored in the coach's account with the assistant's provider, which
+        may also process them in the USA (Section 8). The coach is
+        responsible for them as an independent controller. How long the
+        provider keeps them and whether it may use them to improve its models
+        depends on the plan and settings of the coach's account and on the
+        provider's terms, not on Melveo.</li>
+      <li>Melveo does not see these copies, cannot delete them and does not
+        include them in the data export. Turning sharing off, withdrawing a
+        parent's consent or deleting your Melveo account stops further
+        sharing. When sharing is turned off, consent is withdrawn, a player
+        leaves the team or deletes her account, we notify the coaches who
+        received her data through the connector to delete them from their AI
+        tool. You can also ask the coach yourself to delete data already in
+        their assistant.</li>
+      <li>We log every use of the connector, reads included (who, when, which
+        tool and object, result) for security and traceability, and keep
+        these records for 12 months. We do not see the coach's conversation
+        with the assistant.</li>
+    </ul>
 
     <h2>4. Purpose of processing and legal basis (GDPR Art. 6)</h2>
     <table class="legal-table">
@@ -238,6 +306,38 @@ import PageHeader from '../../components/PageHeader.astro';
         <tr>
           <td>Apple Health / Polar integration and sensitive wellness signals</td>
           <td>Consent — Art. 6(1)(a) + Art. 9(2)(a)</td>
+        </tr>
+        <tr>
+          <td>Heart rate and training (training records, cardio, Apple Health
+            import, HRV, resting heart rate, heart rate zones, weight for
+            calorie calculation), for children under 15 the same as for
+            adults</td>
+          <td>Consent of the user who starts or allows the measurement,
+            including a child under 15 without parental consent, Art. 6(1)(a)
+            + Art. 9(2)(a)</td>
+        </tr>
+        <tr>
+          <td>AI assistant connector: reading and changing team, calendar, plans and
+            assignments on the coach's instruction</td>
+          <td>Performance of the contract with the coach, Art. 6(1)(b)</td>
+        </tr>
+        <tr>
+          <td>AI assistant connector: a player's data in the coach's AI assistant (name,
+            nickname, position, shirt number, assignments and their completion
+            status, doses without the note, match lineups and results; without
+            the injured status)</td>
+          <td>Players aged 15 or over: legitimate interest of the club and the
+            coach in preparing training, the season and matches, Art. 6(1)(f),
+            with the right to object (Section 3.9). Under 15 and of unknown
+            age: the parent's consent, Art. 6(1)(a)</td>
+        </tr>
+        <tr>
+          <td>AI assistant connector: injured status for a training (without
+            what the injury is) in the coach's AI assistant</td>
+          <td>Players aged 15 or over: their explicit consent, Art. 6(1)(a)
+            + Art. 9(2)(a). Under 15: the parent's explicit consent,
+            Art. 6(1)(a) + Art. 9(2)(a). Consent can be withdrawn at any time
+            (Section 3.9).</td>
         </tr>
       </tbody>
     </table>
@@ -306,6 +406,9 @@ import PageHeader from '../../components/PageHeader.astro';
         changes</li>
       <li>Analytics and marketing data: per the tool's settings (Google
         Analytics: 14 months, Meta Pixel: typically 90 days)</li>
+      <li>AI assistant connector: the connection until disconnected, at most
+        90 days; records of connector use 12 months. Copies in the coach's
+        account with the assistant's provider are outside Melveo's reach (Section 3.9).</li>
     </ul>
 
     <h2>7. Recipients and processors</h2>
@@ -349,6 +452,15 @@ import PageHeader from '../../components/PageHeader.astro';
           <td>USA — DPA and Standard Contractual Clauses</td>
         </tr>
         <tr>
+          <td>Anthropic, PBC</td>
+          <td>Optional AI suggestion of a development goal after the user's
+            explicit confirmation. We share only the text the user sends to
+            AI, the chosen suggestion type and the app language. Name, team,
+            age, other goals, trainings, notes and health data are not shared.
+            Data is not used to train models.</td>
+          <td>USA, DPA and Standard Contractual Clauses</td>
+        </tr>
+        <tr>
           <td>Apple Inc.</td>
           <td>App Store, push notifications, App Privacy</td>
           <td>USA — DPF</td>
@@ -372,6 +484,17 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
       </tbody>
     </table>
+    <p>
+      <strong>The coach's AI assistant (connector).</strong> When a coach
+      connects the connector (Section 3.9), we share team data with their
+      account at the assistant's provider (Anthropic, OpenAI, xAI or
+      Perplexity AI) on their instruction. In this case the provider does
+      not act as our processor, and the Anthropic rows in the table above do
+      not cover this path. The recipient is the coach as an independent
+      controller, who has their own relationship with the provider under the
+      terms of their account. Melveo does not decide how the coach or the
+      provider further handle the shared data.
+    </p>
 
     <h2>8. International transfers</h2>
     <p>
@@ -382,6 +505,20 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>European Commission adequacy decision (Data Privacy Framework)</li>
       <li>or Standard Contractual Clauses (SCCs) under GDPR Art. 46</li>
     </ul>
+    <p>
+      With the AI assistant connector (Section 3.9), we share the data a
+      coach requests, on the coach's instruction, with the coach's account at
+      the assistant's provider. For coaches in the EEA, Claude is provided
+      by Anthropic Ireland, Limited, which may also process the data at
+      Anthropic, PBC in the USA. Anthropic is not listed in the Data Privacy Framework and relies on
+      adequacy decisions and Standard Contractual Clauses under GDPR Art. 46
+      for transfers outside the EEA. OpenAI, xAI and Perplexity AI also
+      process the data in the USA; their terms state which safeguard under
+      Chapter V GDPR covers the transfer. The transfer therefore does not
+      rely on the consent of the player or the coach. What happens to the
+      data in the USA afterwards is governed by the terms of the coach's
+      account with the provider.
+    </p>
     <p>
       For every new processor, we assess whether it is genuinely necessary
       for the service, what data it processes, and whether it provides
@@ -403,8 +540,15 @@ import PageHeader from '../../components/PageHeader.astro';
         <a href="mailto:hello@melveo.app">hello@melveo.app</a>.</li>
       <li><strong>To data portability</strong> — JSON export provides a
         machine-readable format.</li>
+      <li><strong>For the AI assistant connector</strong> (Section 3.9), the
+        rights of access, erasure and export towards Melveo cover data held
+        in Melveo. Melveo cannot see or delete copies the coach moved into
+        their AI assistant; exercise those rights with the coach.</li>
       <li><strong>To object</strong> to processing based on legitimate
-        interest.</li>
+        interest (Art. 21), by email to
+        <a href="mailto:hello@melveo.app">hello@melveo.app</a>. You can turn
+        off sharing with the coach's AI assistants (Section 3.9) yourself in
+        Account, under the team; it applies immediately.</li>
       <li><strong>To withdraw consent</strong> at any time, without affecting
         the lawfulness of processing before withdrawal. In-app product
         analytics can be disabled under Account → Privacy, which deletes the
@@ -422,32 +566,47 @@ import PageHeader from '../../components/PageHeader.astro';
     <p>
       Children under 15 may use Melveo, with or without a team. Under §7
       of Czech Act No. 110/2019 Coll., consent to processing their health
-      data is given by a legal guardian. From 15, players give consent
-      themselves.
+      data is given by a legal guardian, except for heart rate and training
+      described below. From 15, players give consent themselves.
     </p>
     <p>
-      A parent is always invited by the child, by email, link or QR code,
-      or by a coach. A parent cannot connect to a child on their own. The
-      parent signs in with a verified email and declares that they are the
-      child's legal guardian and that no court has restricted their
-      parental responsibility. We do not ask for documents; we only keep a
-      record of the steps (who, when, text version). Until a parent
-      consents, the parts of the app with health data (Tempo, pain, heart
-      rate) stay locked for the child.
+      The child enters a parent's email in the app and the parent receives a
+      link. On the web the parent declares that they are the child's legal
+      guardian and that no court has restricted their parental
+      responsibility, and confirms or declines the consent. The parent does
+      not need a Melveo account and has no access to the child's data. We do
+      not ask for documents; we only keep a record of the steps (email,
+      when, text version, scope of consent). Until a parent consents, the
+      parts of the app with other health data (Tempo, morning check-in,
+      pain, injuries, RPE) stay locked for the child.
     </p>
     <p>
-      The child always sees who is connected and can pause the link with
-      one tap. A parent does not see daily health data, only the schedule,
-      attendance, availability and injuries. We need the full date of birth so the age of
-      15 applies exactly. From 15, players decide on these health-data and sharing consents
-      themselves, and parental access in Melveo ends.
+      We process the heart rate and training of a child under 15 (training
+      records, cardio, Apple Health import, HRV and resting heart rate, heart
+      rate zones, weight for calorie calculation) the same as for adults,
+      also without parental consent, and store them on the Melveo server. A
+      parent who confirmed the consent can withdraw it at any time through a
+      consent management link they request to their email at
+      <a href="https://app.melveo.app/parent/consent">app.melveo.app/parent/consent</a>;
+      this also stops heart rate processing, and training can still be
+      started without heart rate. Any other parent can ask us at
+      <a href="mailto:hello@melveo.app">hello@melveo.app</a>. The child
+      shares heart rate and training with the coach only with parental
+      consent. Without a known date of birth, heart rate is not stored.
+    </p>
+    <p>
+      In the app the child sees whom the consent request was sent to and can
+      stop the parent's consent themselves. We need the full date of birth so
+      the age of 15 applies exactly. From 15, players decide on these
+      health-data and sharing consents themselves. From 15, sharing with the
+      coach's AI tools (Section 3.9) is based on legitimate interest and the
+      player can turn it off herself at any time.
     </p>
     <p>
       Users aged 15 or over may buy subscriptions and start trials themselves
       and see offers with a price. No purchase offer is shown if age is
-      unknown. For a child under 15, an adult parent buys on the website from
-      their own account, only with an active link to the child; we record the
-      parent as the payer and the child as the recipient. In the App Store,
+      unknown. A subscription for a child under 15 cannot be bought on the
+      website, not even from a parent's account. In the App Store,
       children's purchases in Family Sharing follow Apple's rules and the
       related data stay with Apple.
     </p>
