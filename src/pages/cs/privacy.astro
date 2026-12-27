@@ -28,7 +28,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="cs" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Účinnost · 2026-12-21</p>
+    <p class="legal-eyebrow">Účinnost · [DOPLNIT, nejméně 30 dní po e-mailu]</p>
     <h1 class="legal-h1">Ochrana osobních údajů</h1>
     <p class="legal-lead">
       Tento dokument popisuje, jaké osobní údaje shromažďujeme prostřednictvím
@@ -105,15 +105,21 @@ import PageHeader from '../../components/PageHeader.astro';
     <ul>
       <li>Apple Health: HRV, klidový a aktivitní tep, kroky, dokončené aktivity,
         aktivní energie, vzdálenosti a hodnocení úsilí, které uživatel výslovně
-        zpřístupní aplikaci. Aplikace tato data pouze čte. Spánek se zadává
+        zpřístupní aplikaci. Aplikace v telefonu tato data pouze čte. Aplikace
+        na Apple Watch ukládá do Apple Health změřenou aktivitu, u běhu, chůze
+        a kola venku i vzdálenost a trasu. Spánek se zadává
         ručně v check-inu; z Apple Health jej tato verze neimportuje.</li>
       <li>Polar (volitelné): ranní měření HRV a tepová frekvence během aktivity</li>
+      <li>Apple Watch (volitelné): tepová frekvence během aktivity, tréninku
+        a zápasu</li>
+      <li>Poloha při běhu, chůzi a kole (kapitola 3.10)</li>
     </ul>
 
     <h3>3.4. Uživatelský obsah a média</h3>
     <ul>
       <li>Volitelná profilová a týmová fotografie</li>
       <li>Textové poznámky z check-inů, tréninků, zápasů a reportů</li>
+      <li>Fotky a videa z tréninku, která pořídí nebo nahraje trenér</li>
       <li>Volitelný videozáznam zápasu, jeho technická metadata a vytvořené klipy</li>
     </ul>
     <p>
@@ -123,11 +129,19 @@ import PageHeader from '../../components/PageHeader.astro';
       přehrávací odkaz; již vydaný krátkodobý odkaz může fungovat až do
       vypršení platnosti.
     </p>
+    <p>
+      Fotky a videa z tréninku vidí trenéři týmu a hráčky a hráči, kterých se
+      trénink týká. Když je trenér uloží ke cvičení, vidí je i ti, kdo mají
+      cvičení v plánu. Trenér je může skrýt, potom je vidí jen trenéři týmu,
+      nebo smazat. Kdo nechce být focen, zapne v aplikaci Nefotit a trenér to
+      u něj uvidí. Za dítě do 15 let ho může zapnout i rodič přes odkaz pro
+      správu souhlasu.
+    </p>
 
     <h3>3.5. Zprávy (týmový chat)</h3>
     <p>
       Zprávy si píšou jen členové stejného týmu. Text, reakce, potvrzení
-      o přečtení a přílohy (fotky, videa, dokumenty) se šifrují end to end
+      o přečtení a přílohy (fotky, videa, hlasové zprávy, dokumenty) se šifrují end to end
       protokolem MLS přímo v zařízení. Server Melveo jejich obsah nepřečte.
     </p>
     <ul>
@@ -138,8 +152,11 @@ import PageHeader from '../../components/PageHeader.astro';
         nejdéle 45 dní. Historie zůstává v zařízeních.</li>
       <li>Záloha: klíč pro obnovení se uloží do vaší klíčenky iCloud, Melveo
         ho nedostane. Historie zpráv se tímto klíčem šifrovaná zálohuje na
-        server Melveo, fotky a videa do vašeho soukromého úložiště iCloud.
+        server Melveo, fotky, videa a hlasové zprávy do vašeho soukromého úložiště iCloud.
         Bez klíče zálohu nepřečte nikdo, ani Melveo.</li>
+      <li>Poznámka trenérům: poznámka k tréninku nebo zápasu, kterou napíšete
+        trenérům, se uloží na server Melveo a trenérům přijde i jako soukromá
+        zpráva. Na serveru end to end šifrovaná není.</li>
       <li>Nahlášení: odešlete podpoře Melvea text vybraných zpráv, otisk
         a velikost příloh (soubor ne), důvod, případnou poznámku
         a kryptografický důkaz, kdo zprávu poslal. Hlášení čte jen podpora
@@ -264,6 +281,35 @@ import PageHeader from '../../components/PageHeader.astro';
         nevidíme.</li>
     </ul>
 
+    <h3>3.10. Poloha při běhu, chůzi a kole</h3>
+    <ul>
+      <li><strong>Kdy ji měříme:</strong> když má trénink cvičení s během,
+        chůzí nebo kolem a povolíte aplikaci polohu. Ve vlastním tréninku
+        měříme od jeho spuštění, v tréninku s trenérem jen během takového
+        cvičení. Měření běží i se zamčeným telefonem a skončí s cvičením nebo
+        s tréninkem. Mimo trénink a vlastní aktivitu polohu nesledujeme.</li>
+      <li><strong>Co ukládáme:</strong> přesnou trasu (body s časem
+        a přesností), vzdálenost, rychlost, čas, časy a tep po kilometrech,
+        čas v tepových zónách a model a verzi systému zařízení.</li>
+      <li><strong>Kdo ji vidí:</strong> vy a trenéři vašeho týmu, jen po dobu,
+        kdy jste v týmu a sdílíte s ním svá data. Trenéři vidí celou trasu
+        včetně začátku a konce, i živě během běhu. Když vyběhnete z domova,
+        uvidí i toto místo. Když sdílení vypnete, přestanou vidět i starší
+        běhy. Spoluhráčky a spoluhráči trasu nevidí. Přes konektor pro AI
+        asistenty (kapitola 3.9) nejde trasa ani naměřené kilometry. K reklamě
+        polohu nepoužíváme.</li>
+      <li><strong>Kde leží:</strong> na serveru Melvea v EU, v telefonu jen do
+        odeslání na server.</li>
+      <li><strong>Jak ji smažete:</strong> smazáním běhu v detailu tréninku
+        nebo smazáním účtu. Stažení dat (kapitola 9) obsahuje i trasy.</li>
+      <li><strong>Jak ji vypnete:</strong> v Nastavení telefonu. Trénink běží
+        dál bez kilometrů a mapy.</li>
+      <li><strong>Vlastní aktivita mimo trénink:</strong> trasa zůstává
+        v zařízení, na server jde jen vzdálenost.</li>
+      <li><strong>Mapa:</strong> mapový podklad dodává Apple. Zařízení si od
+        něj stahuje výřez mapy v místě běhu.</li>
+    </ul>
+
     <h2>4. Účel zpracování a právní základ (čl. 6 GDPR)</h2>
     <p>Osobní údaje zpracováváme pro tyto účely:</p>
     <table class="legal-table">
@@ -316,6 +362,11 @@ import PageHeader from '../../components/PageHeader.astro';
           <td>Souhlas uživatele, který měření sám spustí nebo povolí, i dítěte
             do 15 let bez souhlasu rodiče, odst. 1 písm. a) + čl. 9 odst. 2
             písm. a)</td>
+        </tr>
+        <tr>
+          <td>Poloha při běhu, chůzi a kole v tréninku</td>
+          <td>Souhlas uživatele, který polohu v telefonu povolí, odst. 1
+            písm. a). U dětí do 15 let souhlas rodiče (kapitola 10)</td>
         </tr>
         <tr>
           <td>Konektor pro AI asistenty: čtení a změny týmu, kalendáře, plánů
@@ -374,6 +425,14 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>Wellness check-iny a osobní sportovní data: po dobu používání účtu
         nebo členství v týmu; při smazání účtu se odstraní nebo nevratně
         oddělí od identity podle vlastnictví daného týmového záznamu.</li>
+      <li>Trénink nebo zápas, který jste odcvičili, vám zůstane i po tom, co ho
+        trenér smaže, do smazání účtu.</li>
+      <li>Trasa a výsledky běhu v tréninku: do smazání běhu nebo účtu.</li>
+      <li>Fotky a videa z tréninku: dokud je nesmaže trenér nebo dokud
+        nezanikne trénink či tým. Smazáním účtu hráčky nebo hráče samy
+        nezmizí, o smazání požádejte trenéra nebo nás.</li>
+      <li>Zálohy databáze: nejdéle 90 dní, potom se přepíší. Smazané údaje
+        v nich do té doby zůstávají.</li>
       <li>Účetní a fakturační údaje: 10 let dle zákona č. 235/2004 Sb.
         o DPH a zákona č. 563/1991 Sb. o účetnictví</li>
       <li>Údaje o předplatném a transakcích z webu i App Store: po dobu
@@ -397,7 +456,8 @@ import PageHeader from '../../components/PageHeader.astro';
         pokud smažete účet na zařízení přihlášeném do iCloudu. Jinak je
         smažete sami v Nastavení iCloudu. Zprávy, které už byly doručeny
         ostatním, jim zůstanou pod označením Smazaný účet; z cizích zařízení
-        je smazat nejde.</li>
+        je smazat nejde. Platí to i pro poznámky, které jste poslali
+        trenérům.</li>
       <li>Souhlas s cookies: do odvolání nebo do změny verze souhlasového
         nastavení</li>
       <li>Analytická a marketingová data: dle nastavení daného nástroje
@@ -466,7 +526,8 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
         <tr>
           <td>Apple Inc.</td>
-          <td>App Store, push notifikace, App Privacy</td>
+          <td>App Store, push notifikace, App Privacy, mapový podklad v aplikaci
+            a na webu</td>
           <td>USA — DPF</td>
         </tr>
         <tr>
@@ -593,6 +654,17 @@ import PageHeader from '../../components/PageHeader.astro';
       <a href="mailto:hello@melveo.app">hello@melveo.app</a>. S trenérem
       dítě tep a trénink sdílí jen se souhlasem rodiče. Bez známého data
       narození se tep neukládá.
+    </p>
+    <p>
+      Polohu při běhu, chůzi a kole v tréninku měříme dítěti do 15 let jen se
+      souhlasem rodiče s údaji o zdraví. Trenéři ji vidí jen se souhlasem
+      rodiče se sdílením, a to celou trasu včetně začátku a konce. Bez známého
+      data narození polohu neměříme.
+    </p>
+    <p>
+      Když rodič souhlas odvolá, údaje dítěte trenérům hned znepřístupníme
+      a další tep ani polohu neuložíme. Uložené údaje o zdraví včetně tras
+      smažeme do 30 dnů.
     </p>
     <p>
       Dítě v aplikaci vidí, komu žádost o souhlas poslalo, a souhlas rodiče

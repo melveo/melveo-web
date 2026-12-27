@@ -17,7 +17,7 @@ import PageHeader from '../../components/PageHeader.astro';
 >
   <PageHeader lang="en" />
   <article class="legal-article">
-    <p class="legal-eyebrow">Effective · 2026-12-21</p>
+    <p class="legal-eyebrow">Effective · [TO BE SET, at least 30 days after the email]</p>
     <h1 class="legal-h1">Privacy Policy</h1>
     <p class="legal-lead">
       This document describes which personal data we collect through the
@@ -94,15 +94,21 @@ import PageHeader from '../../components/PageHeader.astro';
     <ul>
       <li>Apple Health: HRV, resting and activity heart rate, steps, completed
         workouts, active energy, distances and effort ratings explicitly shared
-        with the app. The app only reads these data. Sleep is entered manually
+        with the app. The app on the phone only reads these data. The Apple
+        Watch app saves the recorded activity to Apple Health, for outdoor
+        running, walking and cycling also the distance and route. Sleep is entered manually
         in check-ins; this version does not import it from Apple Health.</li>
       <li>Polar (optional): morning HRV measurement and heart rate during activity</li>
+      <li>Apple Watch (optional): heart rate during an activity, training and
+        match</li>
+      <li>Location when running, walking and cycling (Section 3.10)</li>
     </ul>
 
     <h3>3.4. User content and media</h3>
     <ul>
       <li>Optional profile and team photo</li>
       <li>Free-form notes in check-ins, training sessions, matches, and reports</li>
+      <li>Training photos and videos taken or uploaded by a coach</li>
       <li>Optional match video, its technical metadata, and generated clips</li>
     </ul>
     <p>
@@ -112,11 +118,20 @@ import PageHeader from '../../components/PageHeader.astro';
       playback link can be obtained; a short-lived link already issued may
       still work until it expires.
     </p>
+    <p>
+      Training photos and videos are visible to the team's coaches and to the
+      players the training concerns. When a coach saves them to an exercise,
+      players who have that exercise in their plan see them too. A coach can
+      hide them, then only the team's coaches see them, or delete them. Anyone
+      who does not want to be photographed turns on No photos in the app and
+      the coach sees it. For a child under 15, a parent can also turn it on
+      through the consent management link.
+    </p>
 
     <h3>3.5. Messages (team chat)</h3>
     <p>
       Only members of the same team can message each other. Text, reactions,
-      read receipts and attachments (photos, videos, documents) are end-to-end
+      read receipts and attachments (photos, videos, voice messages, documents) are end-to-end
       encrypted with the MLS protocol on the device. Melveo servers cannot read
       their content.
     </p>
@@ -130,8 +145,12 @@ import PageHeader from '../../components/PageHeader.astro';
         devices.</li>
       <li>Backup: the recovery key is stored in your iCloud Keychain and never
         reaches Melveo. Message history is backed up to the Melveo server
-        encrypted with this key, photos and videos to your private iCloud
+        encrypted with this key, photos, videos and voice messages to your private iCloud
         storage. Without the key nobody can read the backup, Melveo included.</li>
+      <li>Note to coaches: a note about a training or match that you write to
+        your coaches is stored on the Melveo server and also reaches the
+        coaches as a private message. On the server it is not end-to-end
+        encrypted.</li>
       <li>Reports: you send Melveo support the text of the messages you
         select, the fingerprint and size of attachments (not the file), the
         reason, an optional note and a cryptographic proof of who sent the
@@ -266,6 +285,40 @@ import PageHeader from '../../components/PageHeader.astro';
         with the assistant.</li>
     </ul>
 
+    <h3>3.10. Location when running, walking and cycling</h3>
+    <ul>
+      <li><strong>When we measure it:</strong> when a training includes
+        a running, walking or cycling exercise and you allow the app to use
+        your location. In your own training we measure from its start, in
+        a training led by a coach only during that exercise. Measuring
+        continues when the phone is locked and stops with the exercise or the
+        training. We do not track location outside a training or your own
+        activity.</li>
+      <li><strong>What we store:</strong> the precise route (points with time
+        and accuracy), distance, speed, time, times and heart rate per
+        kilometre, time in heart rate zones, and the device model and system
+        version.</li>
+      <li><strong>Who can see it:</strong> you and your team's coaches, only
+        while you are on the team and share your data with it. Coaches see the
+        whole route including its start and end, also live during the run. If
+        you start from home, they can see that place too. If you turn sharing
+        off, they no longer see earlier runs either. Teammates cannot see the
+        route. Neither the route nor measured kilometres go through the
+        connector for AI assistants (Section 3.9). We do not use location for
+        advertising.</li>
+      <li><strong>Where it is stored:</strong> on the Melveo server in the EU,
+        on the phone only until it is sent to the server.</li>
+      <li><strong>How to delete it:</strong> delete the run in the training
+        detail or delete your account. The data download (Section 9) includes
+        routes.</li>
+      <li><strong>How to turn it off:</strong> in the phone's Settings. The
+        training continues without kilometres and a map.</li>
+      <li><strong>Your own activity outside a training:</strong> the route
+        stays on the device, only the distance is sent to the server.</li>
+      <li><strong>Map:</strong> Apple provides the map background. Your device
+        downloads the part of the map around the run from Apple.</li>
+    </ul>
+
     <h2>4. Purpose of processing and legal basis (GDPR Art. 6)</h2>
     <table class="legal-table">
       <thead>
@@ -315,6 +368,12 @@ import PageHeader from '../../components/PageHeader.astro';
           <td>Consent of the user who starts or allows the measurement,
             including a child under 15 without parental consent, Art. 6(1)(a)
             + Art. 9(2)(a)</td>
+        </tr>
+        <tr>
+          <td>Location when running, walking and cycling in a training</td>
+          <td>Consent of the user who allows location on the phone,
+            Art. 6(1)(a). For children under 15, parental consent
+            (Section 10)</td>
         </tr>
         <tr>
           <td>AI assistant connector: reading and changing team, calendar, plans and
@@ -375,6 +434,15 @@ import PageHeader from '../../components/PageHeader.astro';
         used or the person remains a team member. Account deletion removes
         them or irreversibly separates them from the identity according to
         ownership of the relevant team record.</li>
+      <li>A training or match you completed stays with you even after the coach
+        deletes it, until you delete your account.</li>
+      <li>Route and results of a run in a training: until the run or the
+        account is deleted.</li>
+      <li>Training photos and videos: until a coach deletes them or the
+        training or team ceases to exist. They do not disappear when a player
+        deletes their account; ask the coach or us to delete them.</li>
+      <li>Database backups: 90 days at most, then overwritten. Deleted data
+        remain in them until then.</li>
       <li>Accounting and billing data: 10 years per Czech VAT Act
         No. 235/2004 Coll. and Accounting Act No. 563/1991 Coll.</li>
       <li>Subscription and transaction data from the website and the App
@@ -398,7 +466,8 @@ import PageHeader from '../../components/PageHeader.astro';
       <li>Messages after account deletion: the server deletes your devices,
         keys and encrypted history backup. Messages already delivered to
         others stay with them under Deleted account; they cannot be removed
-        from other people's devices. The app deletes the recovery key from
+        from other people's devices. This also applies to notes you sent to
+        coaches. The app deletes the recovery key from
         iCloud Keychain and the encrypted photo and video backups from your
         iCloud when you delete the account on a device signed in to iCloud.
         Otherwise you delete them yourself in iCloud Settings.</li>
@@ -462,7 +531,8 @@ import PageHeader from '../../components/PageHeader.astro';
         </tr>
         <tr>
           <td>Apple Inc.</td>
-          <td>App Store, push notifications, App Privacy</td>
+          <td>App Store, push notifications, App Privacy, map background in the
+            app and on the web</td>
           <td>USA — DPF</td>
         </tr>
         <tr>
@@ -593,6 +663,18 @@ import PageHeader from '../../components/PageHeader.astro';
       <a href="mailto:hello@melveo.app">hello@melveo.app</a>. The child
       shares heart rate and training with the coach only with parental
       consent. Without a known date of birth, heart rate is not stored.
+    </p>
+    <p>
+      We measure the location of a child under 15 when running, walking and
+      cycling in a training only with parental consent to health data. Coaches
+      see it only with parental consent to sharing, and then the whole route
+      including its start and end. Without a known date of birth we do not
+      measure location.
+    </p>
+    <p>
+      When a parent withdraws consent, we immediately make the child's data
+      unavailable to coaches and store no further heart rate or location. We
+      delete the stored health data, including routes, within 30 days.
     </p>
     <p>
       In the app the child sees whom the consent request was sent to and can
