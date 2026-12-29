@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('en');
 
 /**
  * Privacy policy EN — V4-C mirror of cs/privacy.astro.
@@ -26,6 +29,18 @@ import PageHeader from '../../components/PageHeader.astro';
       (GDPR), Czech Act No. 110/2019 Coll., and related Czech legislation.
     </p>
 
+
+    <section aria-labelledby="account-deletion">
+      <h2 id="account-deletion" class="scroll-mt-4" tabindex="-1">{t('accountDeletion.title')}</h2>
+      <p>{t('accountDeletion.intro')}</p>
+      <p><a href="https://app.melveo.app/account/delete">{t('accountDeletion.form')}</a></p>
+      <p>{t('accountDeletion.support')}</p>
+      <p><a href={`mailto:hello@melveo.app?subject=${encodeURIComponent(t('accountDeletion.subject'))}`}>{t('accountDeletion.supportLink')}</a></p>
+      <p>{t('accountDeletion.subscription')}</p>
+      <p>{t('accountDeletion.healthConnect')}</p>
+      <p><a href="#data-retention">{t('accountDeletion.retention')}</a></p>
+    </section>
+
     <hr />
 
     <h2>1. Operator and Data Controller</h2>
@@ -50,7 +65,8 @@ import PageHeader from '../../components/PageHeader.astro';
 
     <h2>2. Definitions</h2>
     <ul>
-      <li><strong>App</strong> — Melveo mobile application for iOS/iPadOS.</li>
+      <li><strong>App</strong> — Melveo for iOS, iPadOS and Android,
+        including the Wear OS watch app.</li>
       <li><strong>Website</strong> — <code>melveo.app</code>.</li>
       <li><strong>Player</strong> — natural person using the app as a
         player, alone or as a team member.</li>
@@ -97,6 +113,10 @@ import PageHeader from '../../components/PageHeader.astro';
         with the app. The app only reads these data. Sleep is entered manually
         in check-ins; this version does not import it from Apple Health.</li>
       <li>Polar (optional): morning HRV measurement and heart rate during activity</li>
+      <li>{t('privacy.androidHealthConnect')}</li>
+      <li>{t('privacy.androidHealthConnectMeasurements')}</li>
+      <li>{t('privacy.androidHealthConnectHrv')}</li>
+      <li>{t('privacy.wearOs')}</li>
     </ul>
 
     <h3>3.4. User content and media</h3>
@@ -366,7 +386,7 @@ import PageHeader from '../../components/PageHeader.astro';
       App outputs serve as decision-support context for coaches and staff.
     </p>
 
-    <h2>6. Retention</h2>
+    <h2 id="data-retention">6. Retention</h2>
     <ul>
       <li>Identifiers: for the lifetime of the account. Deleting the account
         removes the account and data linked to its identity, except records

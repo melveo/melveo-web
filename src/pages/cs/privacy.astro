@@ -1,6 +1,9 @@
 ---
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHeader from '../../components/PageHeader.astro';
+import { useTranslations } from '../../i18n/ui';
+
+const t = useTranslations('cs');
 
 /**
  * Privacy policy CS — V4-C.
@@ -37,6 +40,18 @@ import PageHeader from '../../components/PageHeader.astro';
       2016/679 (GDPR), zákona č. 110/2019 Sb. a navazující české legislativy.
     </p>
 
+
+    <section aria-labelledby="account-deletion">
+      <h2 id="account-deletion" class="scroll-mt-4" tabindex="-1">{t('accountDeletion.title')}</h2>
+      <p>{t('accountDeletion.intro')}</p>
+      <p><a href="https://app.melveo.app/account/delete">{t('accountDeletion.form')}</a></p>
+      <p>{t('accountDeletion.support')}</p>
+      <p><a href={`mailto:hello@melveo.app?subject=${encodeURIComponent(t('accountDeletion.subject'))}`}>{t('accountDeletion.supportLink')}</a></p>
+      <p>{t('accountDeletion.subscription')}</p>
+      <p>{t('accountDeletion.healthConnect')}</p>
+      <p><a href="#data-retention">{t('accountDeletion.retention')}</a></p>
+    </section>
+
     <hr />
 
     <h2>1. Provozovatel a správce osobních údajů</h2>
@@ -61,7 +76,8 @@ import PageHeader from '../../components/PageHeader.astro';
 
     <h2>2. Definice</h2>
     <ul>
-      <li><strong>Aplikace</strong> — mobilní aplikace Melveo pro iOS/iPadOS.</li>
+      <li><strong>Aplikace</strong> — Melveo pro iOS, iPadOS a Android včetně
+        aplikace pro hodinky Wear OS.</li>
       <li><strong>Web</strong> — webové stránky <code>melveo.app</code>.</li>
       <li><strong>Hráč</strong> — fyzická osoba, která používá aplikaci jako
         hráčka nebo hráč, sama nebo jako člen týmu.</li>
@@ -108,6 +124,10 @@ import PageHeader from '../../components/PageHeader.astro';
         zpřístupní aplikaci. Aplikace tato data pouze čte. Spánek se zadává
         ručně v check-inu; z Apple Health jej tato verze neimportuje.</li>
       <li>Polar (volitelné): ranní měření HRV a tepová frekvence během aktivity</li>
+      <li>{t('privacy.androidHealthConnect')}</li>
+      <li>{t('privacy.androidHealthConnectMeasurements')}</li>
+      <li>{t('privacy.androidHealthConnectHrv')}</li>
+      <li>{t('privacy.wearOs')}</li>
     </ul>
 
     <h3>3.4. Uživatelský obsah a média</h3>
@@ -366,7 +386,7 @@ import PageHeader from '../../components/PageHeader.astro';
       a realizační tým.
     </p>
 
-    <h2>6. Doba uchování</h2>
+    <h2 id="data-retention">6. Doba uchování</h2>
     <ul>
       <li>Identifikační údaje: po dobu trvání účtu; při smazání účtu se
         účet a údaje navázané na jeho identitu odstraní. Výjimkou jsou pouze
