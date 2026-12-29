@@ -122,6 +122,13 @@ const player: Chapter[] = [
     ],
   },
   {
+    key: 'growth',
+    features: [
+      { key: 'performance', anchor: { cs: 'vykonnostni-profil', en: 'performance-profile' }, tier: 'freeMomentum', points: 3,
+        shots: [{ file: 'perf-profile', w: 1158, h: 1326 }] },
+    ],
+  },
+  {
     key: 'match',
     features: [
       { key: 'matchReport', anchor: { cs: 'muj-report-ze-zapasu', en: 'my-match-report' }, tier: 'free', points: 3,
@@ -160,7 +167,7 @@ const coachExtras: Extra[] = [
 
 const playerExtras: Extra[] = [
   { key: 'zones', tier: 'freeMomentum' },
-  { key: 'tests', tier: 'freeMomentum' },
+  { key: 'goals', tier: 'freeMomentum' },
   { key: 'programs', tier: 'free' },
   { key: 'messages', tier: 'free' },
 ];
